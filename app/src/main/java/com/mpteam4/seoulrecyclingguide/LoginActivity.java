@@ -11,6 +11,8 @@ import android.widget.TextView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.content.Intent;
+
 
 public class LoginActivity extends Activity {
 
@@ -185,16 +187,14 @@ public class LoginActivity extends Activity {
             return;
         }
 
-        // Replace this message with home-screen navigation later.
-        new AlertDialog.Builder(this)
-                .setTitle("시작하기")
-                .setMessage(
-                        "선택한 거주지: " + address
-                                + "\n\n홈 화면은 아직 연결되지 않았어요."
-                )
-                .setPositiveButton("확인", null)
-                .show();
+        Intent intent = new Intent(
+                LoginActivity.this,
+                MainActivity.class
+        );
+
+        startActivity(intent);
     }
+
 
 
     private void showGoogleMessage() {

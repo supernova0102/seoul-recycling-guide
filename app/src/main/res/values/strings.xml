@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">Seoul Recycling Guide</string>
+    <string name="home_location_placeholder">거주지 미설정</string>
+    <string name="home_greeting">안녕하세요!\n오늘도 환경을 위한\n좋은 선택이에요 🌱</string>
+
+    <string name="home_today_title">오늘 배출 가능 쓰레기</string>
+    <string name="home_schedule_pending">지역별 배출 일정 연결 예정이에요.</string>
+    <string name="home_schedule_description">일정이 연결되면 오늘 배출 가능한 품목을 확인할 수 있어요.</string>
+
+    <string name="home_notifications_title">알림</string>
+    <string name="home_notifications_empty">설정된 알림이 없어요.</string>
+    <string name="home_notifications_description">배출일 알림을 설정하면 여기에 표시돼요.</string>
+
+    <string name="home_quick_title">빠른 배출 안내</string>
+    <string name="home_general">일반쓰레기</string>
+    <string name="home_food">음식물</string>
+    <string name="home_recycling">재활용</string>
+
+    <string name="nav_main">메인</string>
+    <string name="nav_guide">분리배출 안내</string>
+    <string name="nav_notifications">알림</string>
+
+    <string name="home_feature_pending">이 기능은 아직 연결되지 않았어요.</string>
+    <string name="home_guide_pending">%1$s 안내 화면은 아직 연결되지 않았어요.</string>
+    <string name="dialog_confirm">확인</string>
 </resources>

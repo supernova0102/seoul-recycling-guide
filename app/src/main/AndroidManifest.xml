@@ -13,9 +13,7 @@
         android:theme="@style/Theme.SeoulRecyclingGuide">
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-        </activity>
+            android:exported="false" />
         <activity
             android:name=".LoginActivity"
             android:exported="true"
