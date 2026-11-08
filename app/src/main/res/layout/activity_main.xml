@@ -20,17 +20,35 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Display only: district selected on the login page -->
             <TextView
                 android:id="@+id/textHomeDistrict"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="20dp"
                 android:text="@string/home_location_placeholder"
                 android:textColor="#183F2C"
                 android:textSize="21sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textHomeArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#60776A"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/buttonChangeRegion"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:text="@string/region_change"
+                android:textColor="#17653E"
+                android:textSize="14sp" />
 
             <!-- Welcome banner -->
             <TextView
@@ -72,6 +90,7 @@
                     android:textSize="13sp" />
 
                 <TextView
+                    android:id="@+id/textTodaySchedule"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="22dp"
@@ -81,6 +100,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/textScheduleDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
