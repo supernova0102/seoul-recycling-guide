@@ -48,11 +48,15 @@ public class MainActivity extends Activity {
             // Already on the main screen.
         });
 
-        findViewById(R.id.navGuide).setOnClickListener(view ->
-                showPendingFeature(
-                        getString(R.string.nav_guide)
-                )
-        );
+        findViewById(R.id.navGuide).setOnClickListener(view -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    RecycleCategoryActivity.class
+            );
+
+            startActivity(intent);
+        });
+
 
         findViewById(R.id.navNotifications)
                 .setOnClickListener(view -> openNotificationSettings());

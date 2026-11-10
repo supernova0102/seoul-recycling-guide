@@ -52,6 +52,7 @@ public class RecycleCategoryActivity extends AppCompatActivity {
         buttonBack.setOnClickListener(view -> finish());
 
         showGuide(categoryList, subtitle, message);
+
     }
 
     /** 에셋 파일의 JSON을 읽어서 목록에 연결. */
