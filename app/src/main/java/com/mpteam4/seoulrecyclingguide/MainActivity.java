@@ -2,6 +2,7 @@ package com.mpteam4.seoulrecyclingguide;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
@@ -53,18 +54,11 @@ public class MainActivity extends Activity {
                 )
         );
 
-        findViewById(R.id.navNotifications).setOnClickListener(view ->
-                showPendingFeature(
-                        getString(R.string.nav_notifications)
-                )
-        );
+        findViewById(R.id.navNotifications)
+                .setOnClickListener(view -> openNotificationSettings());
 
         findViewById(R.id.cardHomeNotifications)
-                .setOnClickListener(view ->
-                        showPendingFeature(
-                                getString(R.string.nav_notifications)
-                        )
-                );
+                .setOnClickListener(view -> openNotificationSettings());
 
         findViewById(R.id.buttonGeneralGuide)
                 .setOnClickListener(view ->
@@ -118,6 +112,14 @@ public class MainActivity extends Activity {
         );
 
         textTodayDate.setText(format.format(new Date()));
+    }
+
+    private void openNotificationSettings() {
+        Intent intent = new Intent(
+                this,
+                NotificationSettingsActivity.class
+        );
+        startActivity(intent);
     }
 
     private void showPendingFeature(String title) {
