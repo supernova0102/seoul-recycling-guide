@@ -35,6 +35,10 @@
             </intent-filter>
 
         </activity>
+        <activity
+            android:name=".RecycleCategoryActivity"
+            android:exported="true"
+            android:label="재활용 배출 안내" />
 
     </application>
 
