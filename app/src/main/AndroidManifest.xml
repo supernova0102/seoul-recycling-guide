@@ -15,6 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SeoulRecyclingGuide">
         <activity
+            android:name=".RegionGuideActivity"
+            android:exported="false" />
+        <activity
             android:name=".NotificationSettingsActivity"
             android:exported="false" />
         <receiver

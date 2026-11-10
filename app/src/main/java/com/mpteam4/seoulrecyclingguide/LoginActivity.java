@@ -2,7 +2,6 @@ package com.mpteam4.seoulrecyclingguide;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -13,52 +12,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.content.Intent;
 
+import com.mpteam4.seoulrecyclingguide.model.RegionArea;
+
 
 public class LoginActivity extends Activity {
 
-    private static final String PREFS_NAME = "seoul_recycling";
-    private static final String KEY_ADDRESS = "address";
-
-    private static final String[] DISTRICTS = {
-            "강남구",
-            "강동구",
-            "강북구",
-            "강서구",
-            "관악구",
-            "광진구",
-            "구로구",
-            "금천구",
-            "노원구",
-            "도봉구",
-            "동대문구",
-            "동작구",
-            "마포구",
-            "서대문구",
-            "서초구",
-            "성동구",
-            "성북구",
-            "송파구",
-            "양천구",
-            "영등포구",
-            "용산구",
-            "은평구",
-            "종로구",
-            "중구",
-            "중랑구"
-    };
-
-    private SharedPreferences preferences;
     private TextView textAddress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-
-        preferences = getSharedPreferences(
-                PREFS_NAME,
-                MODE_PRIVATE
-        );
 
         View root = findViewById(R.id.loginRoot);
         View cardAddress = findViewById(R.id.cardAddress);
@@ -67,11 +31,16 @@ public class LoginActivity extends Activity {
         textAddress = findViewById(R.id.textAddress);
 
         applySystemBarInsets(root);
-        refreshAddress();
 
         cardAddress.setOnClickListener(view -> showAddressDialog());
         buttonStart.setOnClickListener(view -> handleStart());
         buttonGoogle.setOnClickListener(view -> showGoogleMessage());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshAddress();
     }
 
     private void applySystemBarInsets(View root) {
@@ -99,90 +68,23 @@ public class LoginActivity extends Activity {
         root.post(() -> ViewCompat.requestApplyInsets(root));
     }
 
-    private String getSavedAddress() {
-        return java.util.Objects.toString(
-                preferences.getString(KEY_ADDRESS, ""),
-                ""
-        ).trim();
-    }
-
     private void refreshAddress() {
-        String address = getSavedAddress();
-
-        textAddress.setText(
-                address.isEmpty()
-                        ? "거주지를 선택해 주세요"
-                        : address
-        );
+        RegionArea area = RegionSelection.selected(this);
+        textAddress.setText(area == null
+                ? getString(R.string.region_select_prompt)
+                : "서울특별시 " + area.district + "\n" + area.selectionLabel());
     }
 
     private void showAddressDialog() {
-        String savedAddress = getSavedAddress();
-        int savedIndex = -1;
-
-        for (int i = 0; i < DISTRICTS.length; i++) {
-            String fullAddress = "서울특별시 " + DISTRICTS[i];
-
-            if (fullAddress.equals(savedAddress)) {
-                savedIndex = i;
-                break;
-            }
-        }
-
-        final int[] selectedIndex = {savedIndex};
-
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("거주하는 구를 선택해 주세요")
-                .setSingleChoiceItems(
-                        DISTRICTS,
-                        savedIndex,
-                        (dialogInterface, which) -> {
-                            selectedIndex[0] = which;
-
-                            AlertDialog selectionDialog =
-                                    (AlertDialog) dialogInterface;
-
-                            selectionDialog.getButton(
-                                    AlertDialog.BUTTON_POSITIVE
-                            ).setEnabled(true);
-                        }
-                )
-                .setNegativeButton("취소", null)
-                .setPositiveButton("저장", null)
-                .create();
-
-        dialog.setOnShowListener(ignored -> {
-            Button saveButton = dialog.getButton(
-                    AlertDialog.BUTTON_POSITIVE
-            );
-
-            saveButton.setEnabled(selectedIndex[0] >= 0);
-
-            saveButton.setOnClickListener(view -> {
-                if (selectedIndex[0] < 0) {
-                    return;
-                }
-
-                String address =
-                        "서울특별시 " + DISTRICTS[selectedIndex[0]];
-
-                preferences.edit()
-                        .putString(KEY_ADDRESS, address)
-                        .apply();
-
-                refreshAddress();
-                dialog.dismiss();
-            });
+        RegionSelection.choose(this, area -> {
+            RegionSelection.save(this, area);
+            refreshAddress();
         });
-
-        dialog.show();
     }
 
 
     private void handleStart() {
-        String address = getSavedAddress();
-
-        if (address.isEmpty()) {
+        if (RegionSelection.selected(this) == null) {
             showAddressDialog();
             return;
         }

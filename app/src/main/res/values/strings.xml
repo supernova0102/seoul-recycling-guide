@@ -3,7 +3,7 @@
     <string name="home_location_placeholder">거주지 미설정</string>
     <string name="home_greeting">안녕하세요!\n오늘도 환경을 위한\n좋은 선택이에요 🌱</string>
 
-    <string name="home_today_title">오늘 배출 가능 쓰레기</string>
+    <string name="home_today_title">오늘 시작하는 정기 배출</string>
     <string name="home_schedule_pending">지역별 배출 일정 연결 예정이에요.</string>
     <string name="home_schedule_description">일정이 연결되면 오늘 배출 가능한 품목을 확인할 수 있어요.</string>
 
@@ -23,4 +23,24 @@
     <string name="home_feature_pending">이 기능은 아직 연결되지 않았어요.</string>
     <string name="home_guide_pending">%1$s 안내 화면은 아직 연결되지 않았어요.</string>
     <string name="dialog_confirm">확인</string>
+
+    <string name="region_select_prompt">거주하는 자치구와 관리구역을 선택해 주세요.</string>
+    <string name="region_choose_district">자치구 선택 · 자료가 있는 지역</string>
+    <string name="region_choose_area">관리구역 선택</string>
+    <string name="region_cancel">취소</string>
+    <string name="region_change">지역 변경</string>
+    <string name="region_data_error">지역 배출 자료를 불러오지 못했습니다.</string>
+    <string name="region_no_area">관리구역이 선택되지 않았습니다.</string>
+    <string name="region_today_none">오늘 시작하는 정기 배출이 없습니다.</string>
+    <string name="region_today_note">요일 기준 안내입니다. 미수거·지역별 예외: %1$s</string>
+    <string name="region_back">‹ 뒤로</string>
+    <string name="region_guide_title">우리 지역 배출 안내</string>
+    <string name="region_bulk">일시적 다량 폐기물</string>
+    <string name="region_weekdays">배출 요일: %1$s</string>
+    <string name="region_weekdays_unknown">정기 배출 요일 정보 없음</string>
+    <string name="region_time">배출 시간: %1$s~%2$s</string>
+    <string name="region_method_unknown">배출 방법 정보 없음</string>
+    <string name="region_place">배출 장소: %1$s</string>
+    <string name="region_no_collection">미수거일·예외 안내: %1$s</string>
+    <string name="region_metadata">수거 방식·장소: %1$s\n담당: %2$s (%3$s)\n자료 기준일: %4$s</string>
 </resources>

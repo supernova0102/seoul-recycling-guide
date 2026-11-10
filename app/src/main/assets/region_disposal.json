@@ -1,0 +1,3320 @@
+{
+  "city": "서울특별시",
+  "records": [
+    {
+      "id": "202030000000400002",
+      "district": "종로구",
+      "areaName": "없음",
+      "targetArea": "없음",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "집앞",
+      "noCollection": "토+구정연휴+추석연휴",
+      "department": "청소행정과",
+      "phone": "02-2148-2373",
+      "dataDate": "2020-07-10",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "19:00",
+          "end": "21:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투에 넣어 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "19:00",
+          "end": "21:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "19:00",
+          "end": "21:00"
+        },
+        "bulk": {
+          "method": "주민센터방문 혹은 종로구홈페이지에 신청 후 배출",
+          "weekdays": "",
+          "start": "19:00",
+          "end": "21:00"
+        }
+      }
+    },
+    {
+      "id": "202130100000400001",
+      "district": "중구",
+      "areaName": "서울시 중구",
+      "targetArea": "서울시 중구",
+      "placeType": "문전수거",
+      "place": "내집, 내점포 앞",
+      "bulkPlace": "내집, 내점포 앞에 배출",
+      "noCollection": "동별상이(일요일 배출금지 : 소공,회현,을지로동 / 토요일 배출금지 : 중림,필,장충,광희,다산,신당,약수,청구,신당5,동화,황학동 ※ 명동은 별도 배출금지 요일 없음)",
+      "department": "청소행정과",
+      "phone": "02-3396-5453",
+      "dataDate": "2026-05-13",
+      "waste": {
+        "general": {
+          "method": "일반쓰레기종량제봉투에 담아 내집, 내점포 앞에 배출",
+          "weekdays": "월+화+수+목+금+토",
+          "start": "19:00",
+          "end": "00:00"
+        },
+        "food": {
+          "method": "음식물쓰레기 종량제봉투에 담아 내집, 내점포 앞에 배출(공동주택단지는 음식물종량기 사용)",
+          "weekdays": "월+화+수+목+금+토",
+          "start": "19:00",
+          "end": "00:00"
+        },
+        "recycling": {
+          "method": "내용물 확인이 가능한 투명(반투명)한 용기에 담아 잘 묶어 내집, 내점포 앞에 배출",
+          "weekdays": "월+화+수+목+금+토",
+          "start": "19:00",
+          "end": "00:00"
+        },
+        "bulk": {
+          "method": "대형폐기물 대행업체(남부환경 1577-6731) 에 배출신고(처리수수료 납부)한 후 배출 ※ '빼기' 어플리케이션 활용 가능",
+          "weekdays": "",
+          "start": "06:00",
+          "end": "15:00"
+        }
+      }
+    },
+    {
+      "id": "202630200000400002",
+      "district": "용산구",
+      "areaName": "용산구 관내",
+      "targetArea": "용산구 16개동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 가게 앞 배출",
+      "bulkPlace": "자체 처리",
+      "noCollection": "토요일, 공휴일",
+      "department": "청소행정과",
+      "phone": "02-2199-7307",
+      "dataDate": "2026-05-15",
+      "waste": {
+        "general": {
+          "method": "종량제 봉투를 이용하여 배출 (종량제 봉투는 가까운 수퍼에서 구입)",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "22:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "음식물종량제봉투를 이용하여 수거용기에 넣어 배출 (수거용기는 동주민센터에 신청하시면 무료로 드림)",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "22:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투를 이용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "22:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "자체 처리",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202030300000400002",
+      "district": "성동구",
+      "areaName": "2권역",
+      "targetArea": "사근동+행당1동+행당2동+응봉동+금호1가동+금호2가동+금호4가동+옥수2동+성수1가1동+성수1가2동+성수2가3동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "고려도시개발+성동용역+신흥환경+나라환경",
+      "noCollection": "추석명절+설명절+매주토요일(변동가능)",
+      "department": "청소행정과",
+      "phone": "02-2286-5525",
+      "dataDate": "2020-12-08",
+      "waste": {
+        "general": {
+          "method": "종량제 봉투에 담아 동별 배출요일 및 시간에 맞춰 내 집, 내 점포 앞에 배출",
+          "weekdays": "월+수+금",
+          "start": "20:00",
+          "end": "2400"
+        },
+        "food": {
+          "method": "1)일반주택-음식물 종량제봉투에 넣어 전용 용기에 담아 지정 요일, 지정 시간에 내 집 앞 배출2)공동주택-단지 내 음식물 전용 용기에 배출",
+          "weekdays": "월+수+금",
+          "start": "20:00",
+          "end": "2400"
+        },
+        "recycling": {
+          "method": "1)용기 내 각종 이물질 제거2)혼합재질로 구성된 품목은 최대한 재질별로 분리하여 배출3)투명한 비닐봉투에 넣어 품목별로 배출",
+          "weekdays": "월+수+금",
+          "start": "20:00",
+          "end": "2400"
+        },
+        "bulk": {
+          "method": "수거대행업체에 위탁처리",
+          "weekdays": "",
+          "start": "09:00",
+          "end": "18:00"
+        }
+      }
+    },
+    {
+      "id": "202030300000400001",
+      "district": "성동구",
+      "areaName": "1권역",
+      "targetArea": "왕십리도선동+왕십리제2동+마장동+금호3가동+옥수1동+성수2가1동+송정동+용답동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "고려도시개발+성동용역+신흥환경+나라환경",
+      "noCollection": "추석명절+설명절+매주토요일(변동가능)",
+      "department": "청소행정과",
+      "phone": "02-2286-5525",
+      "dataDate": "2020-12-08",
+      "waste": {
+        "general": {
+          "method": "종량제 봉투에 담아 동별 배출요일 및 시간에 맞춰 내 집, 내 점포 앞에 배출",
+          "weekdays": "일+화+목",
+          "start": "20:00",
+          "end": "2400"
+        },
+        "food": {
+          "method": "1)일반주택-음식물 종량제봉투에 넣어 전용 용기에 담아 지정 요일, 지정 시간에 내 집 앞 배출2)공동주택-단지 내 음식물 전용 용기에 배출",
+          "weekdays": "일+화+목",
+          "start": "20:00",
+          "end": "2400"
+        },
+        "recycling": {
+          "method": "1)용기 내 각종 이물질 제거2)혼합재질로 구성된 품목은 최대한 재질별로 분리하여 배출3)투명한 비닐봉투에 넣어 품목별로 배출",
+          "weekdays": "일+화+목",
+          "start": "20:00",
+          "end": "2400"
+        },
+        "bulk": {
+          "method": "수거대행업체에 위탁처리",
+          "weekdays": "",
+          "start": "09:00",
+          "end": "18:00"
+        }
+      }
+    },
+    {
+      "id": "202030400000400001",
+      "district": "광진구",
+      "areaName": "1권역",
+      "targetArea": "중곡1동+중곡2동+구의2동+광장동+화양동+자양1동+자양2동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "없음",
+      "noCollection": "토요일+공휴일",
+      "department": "청소과",
+      "phone": "02-450-1375",
+      "dataDate": "2020-07-01",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "19:00",
+          "end": "2400"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "19:00",
+          "end": "2400"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "19:00",
+          "end": "2400"
+        },
+        "bulk": {
+          "method": "없음",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202030400000400002",
+      "district": "광진구",
+      "areaName": "2권역",
+      "targetArea": "중곡3동+중곡4동+구의1동+구의3동+능동+군자동+자양3동+자양4동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "없음",
+      "noCollection": "토요일+공휴일",
+      "department": "청소과",
+      "phone": "02-450-1375",
+      "dataDate": "2020-07-01",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "19:00",
+          "end": "2400"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "19:00",
+          "end": "2400"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "19:00",
+          "end": "2400"
+        },
+        "bulk": {
+          "method": "없음",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202430500000400002",
+      "district": "동대문구",
+      "areaName": "서울특별시 동대문구",
+      "targetArea": "제기동,청량리동,답십리2동,장안1동,이문1,2동,전농1동",
+      "placeType": "문전수거",
+      "place": "문전배출",
+      "bulkPlace": "청소행정과에 문의",
+      "noCollection": "청소행정과에 문의",
+      "department": "청소행정과",
+      "phone": "02-2127-4728",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "일반종량제 및 특수규격봉투(특수마대) 봉투에 담아 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        "food": {
+          "method": "음식물종량제봉투에 담아 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        "recycling": {
+          "method": "투명한 봉투에 담아 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        "bulk": {
+          "method": "청소행정과에 문의",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202430500000400001",
+      "district": "동대문구",
+      "areaName": "서울특별시 동대문구",
+      "targetArea": "신설동,용두동,회기동,장안2동,휘경1,2동,답십리1동,전농2동",
+      "placeType": "문전수거",
+      "place": "문전배출",
+      "bulkPlace": "청소행정과에 문의",
+      "noCollection": "청소행정과에 문의",
+      "department": "청소행정과",
+      "phone": "02-2127-4728",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "일반종량제 및 특수규격봉투(특수마대) 봉투에 담아 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        "food": {
+          "method": "음식물종량제봉투에 담아 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        "recycling": {
+          "method": "투명한 봉투에 담아 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        "bulk": {
+          "method": "청소행정과에 문의",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202430600000400003",
+      "district": "중랑구",
+      "areaName": "중랑구전역",
+      "targetArea": "망우본동, 망우3동, 면목본동, 면목2동, 면목3.8동, 면목4동, 면목5동, 면목7동, 묵1동, 묵2동, 상봉1동, 상봉2동, 신내1동, 신내2동, 중화1동, 중화2동",
+      "placeType": "문전수거",
+      "place": "문전배출",
+      "bulkPlace": "처리업체와협의",
+      "noCollection": "토요일",
+      "department": "청소행정과",
+      "phone": "02-2094-1930",
+      "dataDate": "2025-10-23",
+      "waste": {
+        "general": {
+          "method": "종량제봉투",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "종량제봉투, 납부필증, RFID",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명비닐봉투",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "처리업체와협의",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202530700000400020",
+      "district": "성북구",
+      "areaName": "18권역",
+      "targetArea": "장위2동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400022",
+      "district": "성북구",
+      "areaName": "20권역",
+      "targetArea": "석관동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400018",
+      "district": "성북구",
+      "areaName": "16권역",
+      "targetArea": "월곡2동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400016",
+      "district": "성북구",
+      "areaName": "14권역",
+      "targetArea": "종암동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400002",
+      "district": "성북구",
+      "areaName": "1권역",
+      "targetArea": "성북동1가",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400005",
+      "district": "성북구",
+      "areaName": "3권역",
+      "targetArea": "동선동4가+동선동5가+동소문동6가+동소문동7가",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400012",
+      "district": "성북구",
+      "areaName": "10권역",
+      "targetArea": "정릉3동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400011",
+      "district": "성북구",
+      "areaName": "9권역",
+      "targetArea": "정릉2동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400009",
+      "district": "성북구",
+      "areaName": "7권역",
+      "targetArea": "보문동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400007",
+      "district": "성북구",
+      "areaName": "5권역",
+      "targetArea": "돈암2동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400015",
+      "district": "성북구",
+      "areaName": "13권역",
+      "targetArea": "길음2동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400014",
+      "district": "성북구",
+      "areaName": "12권역",
+      "targetArea": "길음1동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400013",
+      "district": "성북구",
+      "areaName": "11권역",
+      "targetArea": "정릉4동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400010",
+      "district": "성북구",
+      "areaName": "8권역",
+      "targetArea": "정릉1동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400003",
+      "district": "성북구",
+      "areaName": "2권역",
+      "targetArea": "삼선동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400019",
+      "district": "성북구",
+      "areaName": "17권역",
+      "targetArea": "장위1동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400006",
+      "district": "성북구",
+      "areaName": "4권역",
+      "targetArea": "돈암1동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400008",
+      "district": "성북구",
+      "areaName": "6권역",
+      "targetArea": "안암동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400021",
+      "district": "성북구",
+      "areaName": "19권역",
+      "targetArea": "장위3동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400017",
+      "district": "성북구",
+      "areaName": "15권역",
+      "targetArea": "월곡1동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400004",
+      "district": "성북구",
+      "areaName": "3권역",
+      "targetArea": "동선동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202530700000400001",
+      "district": "성북구",
+      "areaName": "1권역",
+      "targetArea": "성북동",
+      "placeType": "문전수거",
+      "place": "내 집, 내 점포 앞",
+      "bulkPlace": "미운영",
+      "noCollection": "설 명절+추석 명절+공휴일 전날",
+      "department": "청소행정과",
+      "phone": "02-2241-4400",
+      "dataDate": "2026-05-21",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물 전용봉투 또는 전용용기에 넣어 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202030800000400001",
+      "district": "강북구",
+      "areaName": "강북구전역",
+      "targetArea": "강북구전역",
+      "placeType": "문전수거",
+      "place": "내 집 대문 앞, 내 점포 앞, 내 건물앞 또는 자체 지정한 쓰레기 배출장소",
+      "bulkPlace": "내 집 대문 앞, 내 점포 앞, 내 건물앞 또는 자체 지정한 쓰레기 배출장소",
+      "noCollection": "토요일 및 공휴일 전일",
+      "department": "청소행정과",
+      "phone": "02-901-6782",
+      "dataDate": "2026-05-12",
+      "waste": {
+        "general": {
+          "method": "생활쓰레기 종량제 봉투",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "단독주택: 음식물 쓰레기 종량제 봉투공동주택: 전용 용기(납부확인증 부착) 또는 종량기 사용소형음식점: 전용 용기(납부확인증 부착)",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "(반)투명비닐봉투에 담아 각각 별도 분리배출(*  비닐과 투명 페트병은 목요일날배출    그외 재활용품은 일,월,화,수,금 배출)(* 예외로, 가로변은 배출시작  22:00, 배출종료 02:00)",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "bulk": {
+          "method": "특수규격봉투(특수마대), 대형폐기물 신고필증",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "23:59"
+        }
+      }
+    },
+    {
+      "id": "202431000000400001",
+      "district": "노원구",
+      "areaName": "6권역",
+      "targetArea": "공릉2동, 중계본동, 하계1동",
+      "placeType": "거점수거",
+      "place": "내집+내점포건물앞+생활폐기물보관대",
+      "bulkPlace": "별도안내",
+      "noCollection": "별도안내",
+      "department": "자원순환과",
+      "phone": "02-2116-3808",
+      "dataDate": "2024-07-19",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "용기 용량에 맞는 납부필증 부착 또는 RFID 종량기기에 세대별 카드 사용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "07:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202431000000400005",
+      "district": "노원구",
+      "areaName": "2권역",
+      "targetArea": "상계3.4동+상계5동(15통,32~37통), 중계1동, 중계4동",
+      "placeType": "거점수거",
+      "place": "내집+내점포건물앞+생활폐기물보관대",
+      "bulkPlace": "별도안내",
+      "noCollection": "별도안내",
+      "department": "자원순환과",
+      "phone": "02-2116-3808",
+      "dataDate": "2024-07-19",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "용기 용량에 맞는 납부필증 부착 또는 RFID 종량기기에 세대별 카드 사용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "07:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202431000000400006",
+      "district": "노원구",
+      "areaName": "1권역",
+      "targetArea": "상계1동+상계5동(1~14통, 16~31통), 상계8동+상계9동",
+      "placeType": "거점수거",
+      "place": "내집+내점포건물앞+생활폐기물보관대",
+      "bulkPlace": "별도안내",
+      "noCollection": "별도안내",
+      "department": "자원순환과",
+      "phone": "02-2116-3808",
+      "dataDate": "2024-07-19",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "용기 용량에 맞는 납부필증 부착 또는 RFID 종량기기에 세대별 카드 사용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "07:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202431000000400003",
+      "district": "노원구",
+      "areaName": "4권역",
+      "targetArea": "월계1동, 월계2동",
+      "placeType": "거점수거",
+      "place": "내집+내점포건물앞+생활폐기물보관대",
+      "bulkPlace": "별도안내",
+      "noCollection": "별도안내",
+      "department": "자원순환과",
+      "phone": "02-2116-3808",
+      "dataDate": "2024-07-19",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "용기 용량에 맞는 납부필증 부착 또는 RFID 종량기기에 세대별 카드 사용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "07:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202431000000400004",
+      "district": "노원구",
+      "areaName": "3권역",
+      "targetArea": "상계2동, 상계6.7동, 상계10동, 중계2.3동",
+      "placeType": "거점수거",
+      "place": "내집+내점포건물앞+생활폐기물보관대",
+      "bulkPlace": "별도안내",
+      "noCollection": "별도안내",
+      "department": "자원순환과",
+      "phone": "02-2116-3808",
+      "dataDate": "2024-07-19",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "용기 용량에 맞는 납부필증 부착 또는 RFID 종량기기에 세대별 카드 사용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "07:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202431000000400002",
+      "district": "노원구",
+      "areaName": "5권역",
+      "targetArea": "공릉1동, 하계2동, 월계3동",
+      "placeType": "거점수거",
+      "place": "내집+내점포건물앞+생활폐기물보관대",
+      "bulkPlace": "별도안내",
+      "noCollection": "별도안내",
+      "department": "자원순환과",
+      "phone": "02-2116-3808",
+      "dataDate": "2024-07-19",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "용기 용량에 맞는 납부필증 부착 또는 RFID 종량기기에 세대별 카드 사용하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "07:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202131100000400001",
+      "district": "은평구",
+      "areaName": "없음",
+      "targetArea": "불광2동+갈현2동+응암1동+응암2동+응암3동+역촌동+신사1동+진관동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "청소대행업체 자체 해결",
+      "noCollection": "설명절+추석명절+근로자의 날",
+      "department": "자원순환과",
+      "phone": "02-351-7565",
+      "dataDate": "2021-09-01",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 일몰 후 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "2400"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투에 넣어 지정된 요일에 일몰 후 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "2400"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 일몰 후 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "2400"
+        },
+        "bulk": {
+          "method": "청소대행업체 자체 해결",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "2400"
+        }
+      }
+    },
+    {
+      "id": "202131100000400002",
+      "district": "은평구",
+      "areaName": "없음",
+      "targetArea": "녹번동+불광1동+구산동+대조동+신사2동+증산동+수색동+갈현1동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "청소대행업체 자체 해결",
+      "noCollection": "설명절+추석명절+근로자의 날",
+      "department": "자원순환과",
+      "phone": "02-351-7565",
+      "dataDate": "2021-09-01",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 일몰 후 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "2400"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투에 넣어 지정된 요일에 일몰 후 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "2400"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 일몰 후 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "2400"
+        },
+        "bulk": {
+          "method": "청소대행업체 자체 해결",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "2400"
+        }
+      }
+    },
+    {
+      "id": "202131200000400001",
+      "district": "서대문구",
+      "areaName": "관내 전지역",
+      "targetArea": "관내 전지역",
+      "placeType": "문전수거",
+      "place": "내집내점포앞",
+      "bulkPlace": "해당없음",
+      "noCollection": "토요일",
+      "department": "청소행정과",
+      "phone": "02-330-1376",
+      "dataDate": "2024-12-31",
+      "waste": {
+        "general": {
+          "method": "종량제봉투",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "food": {
+          "method": "종량제봉투-가정용기배출- 음식점RFID-공동주택",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "recycling": {
+          "method": "종류별 분리배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "bulk": {
+          "method": "해당없음",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202231300000400001",
+      "district": "마포구",
+      "areaName": "마포구",
+      "targetArea": "공덕동+아현동+도화동+용강동+대흥동+염리동+신수동+서강동+서교동+합정동+망원1동+망원2동+연남동+성산1동+성산2동+상암동",
+      "placeType": "문전수거",
+      "place": "내 집 혹은 내 점포 앞",
+      "bulkPlace": "-",
+      "noCollection": "금요일+토요일",
+      "department": "자원순환과",
+      "phone": "02-3153-9200",
+      "dataDate": "2023-12-29",
+      "waste": {
+        "general": {
+          "method": "쓰레기를 일반(생활)종량제봉투에 담아 내 집 혹은 내 점포 앞에 배출",
+          "weekdays": "일+월+수+목+화",
+          "start": "18:00",
+          "end": "00:00"
+        },
+        "food": {
+          "method": "음식물쓰레기를 물기제거후 음식물종량제봉투에 넣은 후 음식물수거통에 담아 내 집 혹은 내 점포 앞에 배출",
+          "weekdays": "일+월+화+수+목",
+          "start": "18:00",
+          "end": "00:00"
+        },
+        "recycling": {
+          "method": "재활용품을 투명 혹은 반투명 비닐봉투에 담아 내 집 혹은 내 점포 앞에 배출",
+          "weekdays": "목+수+화+월+일",
+          "start": "18:00",
+          "end": "00:00"
+        },
+        "bulk": {
+          "method": "-",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202031400000400001",
+      "district": "양천구",
+      "areaName": "1권역",
+      "targetArea": "목1동+목2동+목4동+신월3동+신월5동+신월6동+신정2동+신정3동+신정7동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "일요일+법정공휴일",
+      "department": "청소행정과",
+      "phone": "02-2620-3420",
+      "dataDate": "2026-05-11",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 규격봉투에 넣어 음식물류폐기물 전용수거용기에 배출 또는 RFID 종량기에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "recycling": {
+          "method": "성상별로 분류하여 투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "bulk": {
+          "method": "5톤미만은 자가처리, 5톤이상은 건설폐기물처리업자와 계약하여 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "23:00"
+        }
+      }
+    },
+    {
+      "id": "202031400000400002",
+      "district": "양천구",
+      "areaName": "2권역",
+      "targetArea": "목3동+목5동+신월1동+신월2동+신월4동+신월7동+신정1동+신정4동+신정6동+신정이펜하우스 1~5단지 및 주변상가",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "일요일+법정공휴일",
+      "department": "청소행정과",
+      "phone": "02-2620-3420",
+      "dataDate": "2026-05-11",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 규격봉투에 넣어 음식물류폐기물 전용수거용기에 배출 또는 RFID 종량기에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "recycling": {
+          "method": "성상별로 분류하여 투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "23:00"
+        },
+        "bulk": {
+          "method": "5톤미만은 자가처리, 5톤이상은 건설폐기물처리업자와 계약하여 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "23:00"
+        }
+      }
+    },
+    {
+      "id": "202631500000400001",
+      "district": "강서구",
+      "areaName": "강서구",
+      "targetArea": "염창동+등촌1동+등촌2동+등촌3동+가양1동+가양2동+가양3동+화곡본동+화곡1동+화곡2동+화곡3동+화곡4동+화곡6동+화곡8동+우장산동+발산1동+공항동+방화1동+방화2동+방화3동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "미운영",
+      "noCollection": "토+일+설연휴+추석연휴",
+      "department": "자원순환과",
+      "phone": "02-2600-4063",
+      "dataDate": "2026-03-01",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정요일에 배출",
+          "weekdays": "일+월+화+수+목",
+          "start": "19:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투에 넣어 배출",
+          "weekdays": "일+월+화+수+목",
+          "start": "19:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목",
+          "start": "19:00",
+          "end": "23:59"
+        },
+        "bulk": {
+          "method": "미운영",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "00:00"
+        }
+      }
+    },
+    {
+      "id": "202431600000400001",
+      "district": "구로구",
+      "areaName": "없음",
+      "targetArea": "없음",
+      "placeType": "문전수거",
+      "place": "집앞, 점포앞",
+      "bulkPlace": "집앞, 점포앞",
+      "noCollection": "토+명절",
+      "department": "청소행정과",
+      "phone": "02-860-2912",
+      "dataDate": "2026-05-22",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투에 넣어 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "23:59"
+        },
+        "bulk": {
+          "method": "동주민센터에서 특수마대 구입후 배출",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "23:59"
+        }
+      }
+    },
+    {
+      "id": "202031700000400003",
+      "district": "금천구",
+      "areaName": "4구역",
+      "targetArea": "시흥2,3,5동",
+      "placeType": "문전수거",
+      "place": "문전",
+      "bulkPlace": "금천자원재활용처리장",
+      "noCollection": "명절, 휴가일",
+      "department": "청소행정과",
+      "phone": "02-2627-2375",
+      "dataDate": "2019-08-30",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "음식물만 전용봉투나 용기에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "청소과에 신고 후 개인차량 이용 지정된 장소에 배출",
+          "weekdays": "",
+          "start": "15:00",
+          "end": "15:00"
+        }
+      }
+    },
+    {
+      "id": "202031700000400002",
+      "district": "금천구",
+      "areaName": "1구역",
+      "targetArea": "가산동, 독산3동",
+      "placeType": "문전수거",
+      "place": "문전",
+      "bulkPlace": "금천자원재활용처리장",
+      "noCollection": "명절, 휴가일",
+      "department": "청소행정과",
+      "phone": "02-2627-2375",
+      "dataDate": "2019-08-30",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "음식물만 전용봉투나 용기에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "청소과에 신고 후 개인차량 이용 지정된 장소에 배출",
+          "weekdays": "",
+          "start": "15:00",
+          "end": "15:00"
+        }
+      }
+    },
+    {
+      "id": "202031700000400001",
+      "district": "금천구",
+      "areaName": "2구역",
+      "targetArea": "독산1,2,4동",
+      "placeType": "문전수거",
+      "place": "문전",
+      "bulkPlace": "금천자원재활용처리장",
+      "noCollection": "명절, 휴가일",
+      "department": "청소행정과",
+      "phone": "02-2627-2375",
+      "dataDate": "2019-08-30",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "음식물만 전용봉투나 용기에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "청소과에 신고 후 개인차량 이용 지정된 장소에 배출",
+          "weekdays": "",
+          "start": "15:00",
+          "end": "15:00"
+        }
+      }
+    },
+    {
+      "id": "202031700000400004",
+      "district": "금천구",
+      "areaName": "3구역",
+      "targetArea": "시흥1,4동",
+      "placeType": "문전수거",
+      "place": "문전",
+      "bulkPlace": "금천자원재활용처리장",
+      "noCollection": "명절, 휴가일",
+      "department": "청소행정과",
+      "phone": "02-2627-2375",
+      "dataDate": "2019-08-30",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "음식물만 전용봉투나 용기에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담거나 끈으로 묶어서 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "청소과에 신고 후 개인차량 이용 지정된 장소에 배출",
+          "weekdays": "",
+          "start": "15:00",
+          "end": "15:00"
+        }
+      }
+    },
+    {
+      "id": "202031800000400001",
+      "district": "영등포구",
+      "areaName": "영등포구(전역)",
+      "targetArea": "영등포구",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "집앞",
+      "noCollection": "명절+임시공휴일+토요일",
+      "department": "청소과",
+      "phone": "26703491",
+      "dataDate": "2022-12-31",
+      "waste": {
+        "general": {
+          "method": "종량제 봉투를 흩날리지 않도록 묶어 내집 내점포 앞 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "00:00"
+        },
+        "food": {
+          "method": "물기를 제거 후 음식물 전용봉투에 담아 음식물거점전용용기에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "00:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투에 담아 흩날리지 않도록 묶어서 배출 내집 내점포 앞 또는 클린하우스/재활용정거장 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "00:00"
+        },
+        "bulk": {
+          "method": "배출자가 성상별로 수거업체와 별도 계약 후 배출및 처리",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202031900000400001",
+      "district": "동작구",
+      "areaName": "없음",
+      "targetArea": "노량진1동+노량진2동+상도1동+상도2동+상도3동+상도4동+사당1동+사당2동+사당3동+사당4동+사당5동+대방동+흑석동+신대방1동+신대방2동",
+      "placeType": "문전수거",
+      "place": "내집 대문 앞 및 가게 앞",
+      "bulkPlace": "없음",
+      "noCollection": "공휴일 전날 및 토요일",
+      "department": "청소행정과",
+      "phone": "02-820-1326",
+      "dataDate": "2024-07-24",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정요일, 시간 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "17:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기제거 후 음식물전용봉투에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "17:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "투명봉투에 담아서 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "17:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "별도안내",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202032000000400001",
+      "district": "관악구",
+      "areaName": "없음",
+      "targetArea": "없음",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "처리업체로 운반 및 처리",
+      "noCollection": "명절",
+      "department": "청소행정과",
+      "phone": "02-879-6203",
+      "dataDate": "2026-05-11",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 전용봉투에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "recycling": {
+          "method": "투병한 비닐에 분리배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "23:59"
+        },
+        "bulk": {
+          "method": "자가 또는 적정업체에 위탁처리",
+          "weekdays": "",
+          "start": "00:00",
+          "end": "23:59"
+        }
+      }
+    },
+    {
+      "id": "202232100000400011",
+      "district": "서초구",
+      "areaName": "3구역",
+      "targetArea": "양재2동(원지동)",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400009",
+      "district": "서초구",
+      "areaName": "2구역",
+      "targetArea": "서초1동+방배3동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400014",
+      "district": "서초구",
+      "areaName": "5구역",
+      "targetArea": "서초3동(반포대로 동편-남부터미널방면)+내곡동(염곡동,신원동)",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400012",
+      "district": "서초구",
+      "areaName": "4구역",
+      "targetArea": "방배2동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400015",
+      "district": "서초구",
+      "areaName": "5구역",
+      "targetArea": "서초3동(반포대로 서편-서울고방면)",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400010",
+      "district": "서초구",
+      "areaName": "3구역",
+      "targetArea": "양재1동(우면동)+반포본동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400013",
+      "district": "서초구",
+      "areaName": "4구역",
+      "targetArea": "반포1동+반포4동(반포대로 동편-미도아파트방면)",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400007",
+      "district": "서초구",
+      "areaName": "1구역",
+      "targetArea": "방배4동+잠원동+반포4동(반포대로 서편-서래마을 방면)",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400008",
+      "district": "서초구",
+      "areaName": "2구역",
+      "targetArea": "서초2동+서초4동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202232100000400016",
+      "district": "서초구",
+      "areaName": "1구역",
+      "targetArea": "방배본동+방배1동+반포2동+반포3동",
+      "placeType": "문전수거",
+      "place": "내 집 앞, 내 점포 앞",
+      "bulkPlace": "내 집 앞, 내 점포 앞",
+      "noCollection": "공휴일, 일요일",
+      "department": "청소행정과",
+      "phone": "02-2155-6720",
+      "dataDate": "2025-11-05",
+      "waste": {
+        "general": {
+          "method": "종량제봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "food": {
+          "method": "가정 : 물기를 최대한 줄여 음식물만 전용봉투에 배출/소형음식점 등 : 종량제봉투 판매소에서 납부필증(스티커)구입후 전용 용기에 부착하여 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "recycling": {
+          "method": "투명한 비닐봉투나 용기에 성상별로 분류하여 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "01:00"
+        },
+        "bulk": {
+          "method": "대행업체 신고후 배출",
+          "weekdays": "",
+          "start": "18:00",
+          "end": "01:00"
+        }
+      }
+    },
+    {
+      "id": "202032200000400001",
+      "district": "강남구",
+      "areaName": "강남구",
+      "targetArea": "신사동+압구정동+논현1동+논현2동+청담동+역삼1동+역삼2동+삼성2동+삼성1동+도곡1동+도곡2동+대치1동+대치2동+대치4동+개포1동+개포2동+개포3동+개포4동+일원1동+일원본동+수서동+세곡동",
+      "placeType": "문전수거",
+      "place": "문전수거",
+      "bulkPlace": "해당사항없음",
+      "noCollection": "명절 및 임시공휴일",
+      "department": "강남구청 자원순환과",
+      "phone": "02-3423-5973",
+      "dataDate": "2026-05-11",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "05:00"
+        },
+        "food": {
+          "method": "전용봉투 혹은 납부필증 부착 후 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "05:00"
+        },
+        "recycling": {
+          "method": "전용그물망 혹은 투명봉투에 담아 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "20:00",
+          "end": "05:00"
+        },
+        "bulk": {
+          "method": "해당사항없음",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400019",
+      "district": "송파구",
+      "areaName": "9권역",
+      "targetArea": "송파2동+위례동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400018",
+      "district": "송파구",
+      "areaName": "8권역",
+      "targetArea": "방이1동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400017",
+      "district": "송파구",
+      "areaName": "8권역",
+      "targetArea": "장지파인타운+동남권유통단지",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400016",
+      "district": "송파구",
+      "areaName": "7권역",
+      "targetArea": "잠실2동+잠실3동 일부(갤러리아팰리스)+잠실6동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400015",
+      "district": "송파구",
+      "areaName": "6권역",
+      "targetArea": "가락본동+문정1동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400014",
+      "district": "송파구",
+      "areaName": "6권역",
+      "targetArea": "가락2동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400013",
+      "district": "송파구",
+      "areaName": "5권역",
+      "targetArea": "오륜동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400011",
+      "district": "송파구",
+      "areaName": "5권역",
+      "targetArea": "마천2동+ 오금동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400012",
+      "district": "송파구",
+      "areaName": "5권역",
+      "targetArea": "거여1동+ 마천1동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400010",
+      "district": "송파구",
+      "areaName": "4권역",
+      "targetArea": "가락2동+문정2동 일부(올림픽훼밀리타운)",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400009",
+      "district": "송파구",
+      "areaName": "4권역",
+      "targetArea": "석촌동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400008",
+      "district": "송파구",
+      "areaName": "4권역",
+      "targetArea": "화훼마을+ 문정도시개발지구",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400007",
+      "district": "송파구",
+      "areaName": "3권역",
+      "targetArea": "거여2동+ 장지동 일부",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400006",
+      "district": "송파구",
+      "areaName": "3권역",
+      "targetArea": "풍납1동+풍납2동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400005",
+      "district": "송파구",
+      "areaName": "2권역",
+      "targetArea": "방이2동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400004",
+      "district": "송파구",
+      "areaName": "2권역",
+      "targetArea": "송파1동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400003",
+      "district": "송파구",
+      "areaName": "1권역",
+      "targetArea": "잠실3동 일부",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400002",
+      "district": "송파구",
+      "areaName": "1권역",
+      "targetArea": "잠실본동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+화+목",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400020",
+      "district": "송파구",
+      "areaName": "9권역",
+      "targetArea": "위례동+잠실4동+잠실7동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "일+월+화+수+목+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    },
+    {
+      "id": "202632300000400001",
+      "district": "송파구",
+      "areaName": "1권역",
+      "targetArea": "삼전동",
+      "placeType": "문전수거",
+      "place": "집앞",
+      "bulkPlace": "신고 후 집 앞",
+      "noCollection": "매주 토요일, 공휴일(수, 목인 경우) 전일, 설 및 추석 명절",
+      "department": "청소행정과",
+      "phone": "02-2147-2840",
+      "dataDate": "2026-05-20",
+      "waste": {
+        "general": {
+          "method": "규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "food": {
+          "method": "물기를 최대한 줄여 음식물만 규격봉투에 넣어 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "recycling": {
+          "method": "그물망이나 투명한 비닐봉투에 담아 지정된 요일에 배출",
+          "weekdays": "월+수+금",
+          "start": "18:00",
+          "end": "22:00"
+        },
+        "bulk": {
+          "method": "폐기물 수거업체에 신고 후 지정장소에 배출",
+          "weekdays": "",
+          "start": "",
+          "end": ""
+        }
+      }
+    }
+  ]
+}
