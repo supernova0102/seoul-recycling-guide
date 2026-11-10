@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 품목 그룹 카드. 펼쳐진 그룹(selected)만 테두리를 진하게 표시한다. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="20dp" />
+            <stroke android:width="2dp" android:color="#27834E" />
+        </shape>
+    </item>
+
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="20dp" />
+            <stroke android:width="1dp" android:color="#DCE9DF" />
+        </shape>
+    </item>
+
+</selector>
