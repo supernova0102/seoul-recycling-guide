@@ -1,13 +1,17 @@
 package com.mpteam4.seoulrecyclingguide;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.widget.AppCompatImageView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -26,10 +30,13 @@ import java.util.TimeZone;
 public class MainActivity extends Activity {
 
     private TextView textHomeDistrict;
-    private TextView textHomeArea;
     private TextView textTodayDate;
     private TextView textTodaySchedule;
     private TextView textScheduleDescription;
+    private TextView textHomeArea;
+
+
+    private LinearLayout containerTodayCategories;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,46 +47,70 @@ public class MainActivity extends Activity {
         textHomeArea = findViewById(R.id.textHomeArea);
         textTodayDate = findViewById(R.id.textTodayDate);
         textTodaySchedule = findViewById(R.id.textTodaySchedule);
-        textScheduleDescription = findViewById(R.id.textScheduleDescription);
+        textScheduleDescription =
+                findViewById(R.id.textScheduleDescription);
+
+        containerTodayCategories =
+                findViewById(R.id.containerTodayCategories);
 
         View root = findViewById(R.id.mainRoot);
         applySystemBarInsets(root);
 
-        findViewById(R.id.buttonChangeRegion).setOnClickListener(view ->
-                RegionSelection.choose(this, area -> {
-                    RegionSelection.save(this, area);
-                    refreshDistrict();
-                    refreshToday();
-                }));
+        // Change region using the existing selector.
+        findViewById(R.id.buttonChangeRegion)
+                .setOnClickListener(view ->
+                        RegionSelection.choose(this, area -> {
+                            RegionSelection.save(this, area);
 
-        findViewById(R.id.navMain).setOnClickListener(view -> {
-            // Already on the main screen.
-        });
+                            refreshDistrict();
+                            refreshDate();
+                            refreshToday();
+                        })
+                );
 
-        findViewById(R.id.navGuide).setOnClickListener(view -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    RecycleCategoryActivity.class
-            );
+        // Already on the main screen.
+        findViewById(R.id.navMain)
+                .setOnClickListener(view -> {
+                    // No navigation needed.
+                });
 
-            startActivity(intent);
-        });
+        // Open the category library.
+        findViewById(R.id.navGuide)
+                .setOnClickListener(view -> {
+                    Intent intent = new Intent(
+                            MainActivity.this,
+                            RecycleCategoryActivity.class
+                    );
 
+                    startActivity(intent);
+                });
 
+        // Open notification settings.
         findViewById(R.id.navNotifications)
-                .setOnClickListener(view -> openNotificationSettings());
+                .setOnClickListener(view ->
+                        openNotificationSettings()
+                );
 
         findViewById(R.id.cardHomeNotifications)
-                .setOnClickListener(view -> openNotificationSettings());
+                .setOnClickListener(view ->
+                        openNotificationSettings()
+                );
 
+        // Quick regional guides.
         findViewById(R.id.buttonGeneralGuide)
-                .setOnClickListener(view -> openRegionGuide("general"));
+                .setOnClickListener(view ->
+                        openRegionGuide("general")
+                );
 
         findViewById(R.id.buttonFoodGuide)
-                .setOnClickListener(view -> openRegionGuide("food"));
+                .setOnClickListener(view ->
+                        openRegionGuide("food")
+                );
 
         findViewById(R.id.buttonRecyclingGuide)
-                .setOnClickListener(view -> openRegionGuide("recycling"));
+                .setOnClickListener(view ->
+                        openRegionGuide("recycling")
+                );
     }
 
     @Override
@@ -91,64 +122,321 @@ public class MainActivity extends Activity {
         refreshToday();
     }
 
+    /**
+     * Show only the district name.
+     * The detailed selected area remains stored for schedule lookup.
+     */
     private void refreshDistrict() {
         RegionArea area = RegionSelection.selected(this);
+
         if (area == null) {
-            textHomeDistrict.setText(R.string.home_location_placeholder);
-            textHomeArea.setText(R.string.region_no_area);
+            textHomeDistrict.setText(
+                    R.string.home_location_placeholder
+            );
+
+            textHomeArea.setText("동·배출구역을 선택해 주세요");
+
         } else {
-            textHomeDistrict.setText("서울특별시 " + area.district);
-            textHomeArea.setText(area.selectionLabel());
+            textHomeDistrict.setText(area.district);
+
+            textHomeArea.setText(
+                    RegionSelection.displayLabel(area)
+            );
         }
+
+        findViewById(R.id.buttonChangeRegion)
+                .setContentDescription(
+                        textHomeDistrict.getText()
+                                + ", "
+                                + textHomeArea.getText()
+                                + ", 지역 변경"
+                );
     }
 
+
+    /**
+     * Display schedules whose starting weekday is today in Seoul.
+     * This preserves the existing weekday-based schedule logic.
+     */
     private void refreshToday() {
+        containerTodayCategories.removeAllViews();
+        containerTodayCategories.setVisibility(View.GONE);
+
+        textTodaySchedule.setVisibility(View.VISIBLE);
+
         RegionArea area = RegionSelection.selected(this);
+
         if (area == null) {
-            textTodaySchedule.setText(R.string.region_no_area);
-            textScheduleDescription.setText(R.string.region_select_prompt);
+            textTodaySchedule.setText(
+                    R.string.region_no_area
+            );
+
+            textScheduleDescription.setText(
+                    R.string.region_select_prompt
+            );
             return;
         }
 
-        StringBuilder today = new StringBuilder();
-        int seoulWeekday = Calendar.getInstance(TimeZone.getTimeZone("Asia/Seoul"))
-                .get(Calendar.DAY_OF_WEEK);
-        try (RegionRepository repository = new RegionRepository(this)) {
-            for (RegionSchedule schedule : repository.schedules(area.id)) {
-                if (!ScheduleDays.includes(schedule.weekdays, seoulWeekday)) {
+        int seoulWeekday =
+                Calendar.getInstance(
+                        TimeZone.getTimeZone("Asia/Seoul")
+                ).get(Calendar.DAY_OF_WEEK);
+
+        int displayedCount = 0;
+
+        try (RegionRepository repository =
+                     new RegionRepository(this)) {
+
+            for (RegionSchedule schedule :
+                    repository.schedules(area.id)) {
+
+                if (!ScheduleDays.includes(
+                        schedule.weekdays,
+                        seoulWeekday
+                )) {
                     continue;
                 }
-                if (today.length() > 0) {
-                    today.append('\n');
-                }
-                today.append(getString(typeName(schedule.wasteType)));
-                if (!schedule.start.isEmpty() && !schedule.end.isEmpty()) {
-                    today.append("  ").append(schedule.start).append("~")
-                            .append("2400".equals(schedule.end) ? "24:00" : schedule.end);
-                }
+
+                addTodayCard(schedule);
+                displayedCount++;
             }
         }
-        textTodaySchedule.setText(today.length() == 0
-                ? getString(R.string.region_today_none) : today.toString());
-        textScheduleDescription.setText(getString(R.string.region_today_note, area.noCollection));
+
+        if (displayedCount == 0) {
+            textTodaySchedule.setText(
+                    R.string.region_today_none
+            );
+        } else {
+            textTodaySchedule.setVisibility(View.GONE);
+
+            containerTodayCategories.setVisibility(
+                    View.VISIBLE
+            );
+        }
+
+        textScheduleDescription.setText(
+                getString(
+                        R.string.region_today_note,
+                        area.noCollection
+                )
+        );
+    }
+
+    /**
+     * Create one clickable card for an actual schedule entry.
+     */
+    private void addTodayCard(RegionSchedule schedule) {
+        final String wasteType = schedule.wasteType;
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setMinimumHeight(dp(84));
+
+        card.setPadding(
+                dp(14),
+                dp(14),
+                dp(14),
+                dp(14)
+        );
+
+        GradientDrawable background =
+                new GradientDrawable();
+
+        background.setColor(0xFFF0F7F1);
+        background.setCornerRadius(dp(18));
+
+        card.setBackground(background);
+
+        // Add touch feedback while keeping the rounded background.
+        android.util.TypedValue selectable =
+                new android.util.TypedValue();
+
+        if (getTheme().resolveAttribute(
+                android.R.attr.selectableItemBackground,
+                selectable,
+                true
+        ) && selectable.resourceId != 0) {
+            card.setForeground(
+                    getDrawable(selectable.resourceId)
+            );
+        }
+
+        card.setClickable(true);
+        card.setFocusable(true);
+
+        LinearLayout.LayoutParams cardParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        if (containerTodayCategories.getChildCount() > 0) {
+            cardParams.topMargin = dp(10);
+        }
+
+        card.setLayoutParams(cardParams);
+
+        // Existing drawable icon.
+        AppCompatImageView icon =
+                new AppCompatImageView(this);
+
+        icon.setImageResource(
+                todayIconResource(wasteType)
+        );
+
+        icon.setScaleType(
+                ImageView.ScaleType.FIT_CENTER
+        );
+
+        icon.setPadding(
+                dp(7),
+                dp(7),
+                dp(7),
+                dp(7)
+        );
+
+        icon.setImportantForAccessibility(
+                View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        );
+
+        LinearLayout.LayoutParams iconParams =
+                new LinearLayout.LayoutParams(
+                        dp(52),
+                        dp(52)
+                );
+
+        iconParams.setMarginEnd(dp(12));
+
+        card.addView(icon, iconParams);
+
+        // Category name and disposal time.
+        LinearLayout textColumn =
+                new LinearLayout(this);
+
+        textColumn.setOrientation(
+                LinearLayout.VERTICAL
+        );
+
+        LinearLayout.LayoutParams columnParams =
+                new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        1f
+                );
+
+        card.addView(textColumn, columnParams);
+
+        TextView title = new TextView(this);
+        title.setText(typeName(wasteType));
+        title.setTextSize(16);
+        title.setTextColor(0xFF203F2F);
+        title.setTypeface(null, Typeface.BOLD);
+
+        textColumn.addView(title);
+
+        boolean hasStart =
+                schedule.start != null
+                        && !schedule.start.isEmpty();
+
+        boolean hasEnd =
+                schedule.end != null
+                        && !schedule.end.isEmpty();
+
+        if (hasStart && hasEnd) {
+            String end = "2400".equals(schedule.end)
+                    ? "24:00"
+                    : schedule.end;
+
+            TextView time = new TextView(this);
+
+            time.setText(
+                    schedule.start + " ~ " + end
+            );
+
+            time.setTextSize(14);
+            time.setTextColor(0xFF60776A);
+
+            LinearLayout.LayoutParams timeParams =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                    );
+
+            timeParams.topMargin = dp(5);
+
+            textColumn.addView(time, timeParams);
+        }
+
+        // Decorative navigation arrow.
+        TextView arrow = new TextView(this);
+        arrow.setText("›");
+        arrow.setTextSize(26);
+        arrow.setTextColor(0xFF60776A);
+
+        arrow.setImportantForAccessibility(
+                View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        );
+
+        LinearLayout.LayoutParams arrowParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        arrowParams.setMarginStart(dp(8));
+
+        card.addView(arrow, arrowParams);
+
+        card.setOnClickListener(view ->
+                openRegionGuide(wasteType)
+        );
+
+        containerTodayCategories.addView(card);
+    }
+
+    /**
+     * Map regional schedule types to existing drawable resources.
+     */
+    private int todayIconResource(String wasteType) {
+        if ("general".equals(wasteType)) {
+            return R.drawable.ic_general;
+        }
+
+        if ("food".equals(wasteType)) {
+            return R.drawable.ic_food;
+        }
+
+        // Temporary illustration for the general recycling type.
+        return R.drawable.ic_plastic;
     }
 
     private int typeName(String type) {
-        switch (type) {
-            case "general": return R.string.home_general;
-            case "food": return R.string.home_food;
-            default: return R.string.home_recycling;
+        if ("general".equals(type)) {
+            return R.string.home_general;
         }
+
+        if ("food".equals(type)) {
+            return R.string.home_food;
+        }
+
+        return R.string.home_recycling;
     }
 
     private void refreshDate() {
-        SimpleDateFormat format = new SimpleDateFormat(
-                "M월 d일 (E)",
-                Locale.KOREAN
-        );
-        format.setTimeZone(TimeZone.getTimeZone("Asia/Seoul"));
+        SimpleDateFormat format =
+                new SimpleDateFormat(
+                        "M월 d일 (E)",
+                        Locale.KOREAN
+                );
 
-        textTodayDate.setText(format.format(new Date()));
+        format.setTimeZone(
+                TimeZone.getTimeZone("Asia/Seoul")
+        );
+
+        textTodayDate.setText(
+                format.format(new Date())
+        );
     }
 
     private void openNotificationSettings() {
@@ -156,19 +444,26 @@ public class MainActivity extends Activity {
                 this,
                 NotificationSettingsActivity.class
         );
+
         startActivity(intent);
     }
 
-    private void showPendingFeature(String title) {
-        new AlertDialog.Builder(this)
-                .setTitle(title)
-                .setMessage(R.string.home_feature_pending)
-                .setPositiveButton(R.string.dialog_confirm, null)
-                .show();
+    private void openRegionGuide(String wasteType) {
+        startActivity(
+                RegionGuideActivity.createIntent(
+                        this,
+                        wasteType
+                )
+        );
     }
 
-    private void openRegionGuide(String wasteType) {
-        startActivity(RegionGuideActivity.createIntent(this, wasteType));
+    private int dp(int value) {
+        return Math.round(
+                value
+                        * getResources()
+                        .getDisplayMetrics()
+                        .density
+        );
     }
 
     private void applySystemBarInsets(View root) {
@@ -182,7 +477,8 @@ public class MainActivity extends Activity {
                 (view, insets) -> {
                     Insets bars = insets.getInsets(
                             WindowInsetsCompat.Type.systemBars()
-                                    | WindowInsetsCompat.Type.displayCutout()
+                                    | WindowInsetsCompat.Type
+                                    .displayCutout()
                     );
 
                     view.setPadding(
@@ -196,6 +492,9 @@ public class MainActivity extends Activity {
                 }
         );
 
-        root.post(() -> ViewCompat.requestApplyInsets(root));
+        root.post(() ->
+                ViewCompat.requestApplyInsets(root)
+        );
     }
 }
+
