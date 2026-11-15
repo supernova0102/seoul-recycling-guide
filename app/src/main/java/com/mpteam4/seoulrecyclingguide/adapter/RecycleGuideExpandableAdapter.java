@@ -13,8 +13,12 @@ import com.mpteam4.seoulrecyclingguide.model.RecycleCategory;
 import com.mpteam4.seoulrecyclingguide.model.RecycleDetail;
 import com.mpteam4.seoulrecyclingguide.model.RecycleDisposal;
 import com.mpteam4.seoulrecyclingguide.model.RecycleGroup;
+import com.mpteam4.seoulrecyclingguide.model.RegionArea;
+import com.mpteam4.seoulrecyclingguide.model.RegionSchedule;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 재활용 안내 목록을 ExpandableListView 에 연결하는 어댑터.
@@ -27,14 +31,29 @@ public class RecycleGuideExpandableAdapter extends BaseExpandableListAdapter {
     private static final int CHIP_SPACING_DP = 8;
 
     private final LayoutInflater inflater;
+    private final Context context;
     private final List<RecycleGroup> groups;
     private final int chipSpacing;
+    private RegionArea regionArea;
+    private final Map<String, RegionSchedule> regionSchedules = new HashMap<>();
 
     public RecycleGuideExpandableAdapter(Context context, List<RecycleGroup> groups) {
+        this.context = context;
         this.inflater = LayoutInflater.from(context);
         this.groups = groups;
         this.chipSpacing = Math.round(
                 CHIP_SPACING_DP * context.getResources().getDisplayMetrics().density);
+    }
+
+    public void setRegionData(RegionArea area, List<RegionSchedule> schedules) {
+        regionArea = area;
+        regionSchedules.clear();
+        if (schedules != null) {
+            for (RegionSchedule schedule : schedules) {
+                regionSchedules.put(schedule.wasteType, schedule);
+            }
+        }
+        notifyDataSetChanged();
     }
 
     @Override
@@ -155,8 +174,64 @@ public class RecycleGuideExpandableAdapter extends BaseExpandableListAdapter {
         holder.notices.setText(notices);
 
         bindDisposals(holder, detail.getDisposals());
+        bindRegion(holder, detail);
 
         return convertView;
+    }
+
+    private void bindRegion(ChildHolder holder, RecycleDetail detail) {
+        if (regionArea == null) {
+            holder.regionPanel.setVisibility(View.GONE);
+            return;
+        }
+
+        holder.regionPanel.setVisibility(View.VISIBLE);
+        String type = detail.getRegionWasteType();
+        if ("none".equals(type)) {
+            holder.regionTitle.setText(R.string.category_region_separate_title);
+            holder.regionBody.setText(R.string.category_region_separate_body);
+            return;
+        }
+
+        int typeName = "general".equals(type)
+                ? R.string.home_general : R.string.home_recycling;
+        holder.regionTitle.setText(context.getString(
+                R.string.category_region_schedule_title, context.getString(typeName)));
+        RegionSchedule schedule = regionSchedules.get(type);
+        if (schedule == null) {
+            holder.regionBody.setText(R.string.category_region_schedule_missing);
+            return;
+        }
+
+        StringBuilder body = new StringBuilder();
+        body.append(schedule.weekdays.isEmpty()
+                ? context.getString(R.string.region_weekdays_unknown)
+                : context.getString(R.string.region_weekdays, schedule.weekdays));
+        if (!schedule.start.isEmpty() && !schedule.end.isEmpty()) {
+            body.append('\n').append(context.getString(R.string.region_time,
+                    displayTime(schedule.start), displayTime(schedule.end)));
+        }
+        body.append('\n').append(schedule.method.isEmpty()
+                ? context.getString(R.string.region_method_unknown) : schedule.method);
+        if (hasValue(regionArea.place)) {
+            body.append('\n').append(context.getString(R.string.region_place,
+                    regionArea.place));
+        }
+        if (hasValue(regionArea.noCollection)) {
+            body.append('\n').append(context.getString(R.string.category_region_exception,
+                    regionArea.noCollection));
+        }
+        holder.regionBody.setText(body.toString());
+    }
+
+    private static String displayTime(String raw) {
+        return "2400".equals(raw) ? "24:00" : raw;
+    }
+
+    private static boolean hasValue(String value) {
+        return value != null && !value.trim().isEmpty()
+                && !"없음".equals(value.trim())
+                && !"null".equalsIgnoreCase(value.trim());
     }
 
     /** 배출 요령 칩을 개수만큼 만들어 채워 넣는다. */
@@ -238,12 +313,18 @@ public class RecycleGuideExpandableAdapter extends BaseExpandableListAdapter {
         final TextView lines;
         final TextView notices;
         final LinearLayout disposalRow;
+        final View regionPanel;
+        final TextView regionTitle;
+        final TextView regionBody;
 
         ChildHolder(View root) {
             heading = root.findViewById(R.id.textDetailHeading);
             lines = root.findViewById(R.id.textDetailLines);
             notices = root.findViewById(R.id.textDetailNotices);
             disposalRow = root.findViewById(R.id.rowDisposal);
+            regionPanel = root.findViewById(R.id.panelDetailRegion);
+            regionTitle = root.findViewById(R.id.textDetailRegionTitle);
+            regionBody = root.findViewById(R.id.textDetailRegionBody);
         }
     }
 }

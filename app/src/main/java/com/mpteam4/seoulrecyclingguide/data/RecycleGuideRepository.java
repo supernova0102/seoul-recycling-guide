@@ -122,7 +122,7 @@ public final class RecycleGuideRepository {
 
         // 데이터가 비어 있어도 그룹은 항상 펼칠 수 있도록 빈 안내 한 개를 넣어 둔다.
         if (details.isEmpty()) {
-            details.add(new RecycleDetail("등록된 안내가 없어요", null, null, null));
+            details.add(new RecycleDetail("등록된 안내가 없어요", null, null, null, "none"));
         }
 
         return new RecycleCategory(
@@ -133,12 +133,19 @@ public final class RecycleGuideRepository {
                 details);
     }
 
-    private static RecycleDetail parseDetail(JSONObject json) {
+    private static RecycleDetail parseDetail(JSONObject json) throws JSONException {
+        String regionWasteType = json.getString("region_waste_type");
+        if (!"general".equals(regionWasteType)
+                && !"recycling".equals(regionWasteType)
+                && !"none".equals(regionWasteType)) {
+            throw new JSONException("Unknown region_waste_type: " + regionWasteType);
+        }
         return new RecycleDetail(
                 json.optString("heading"),
                 toStringList(json.optJSONArray("lines")),
                 toStringList(json.optJSONArray("notices")),
-                toDisposalList(json.optJSONArray("disposals")));
+                toDisposalList(json.optJSONArray("disposals")),
+                regionWasteType);
     }
 
     private static List<String> toStringList(JSONArray array) {

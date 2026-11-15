@@ -51,4 +51,32 @@
         android:layout_marginTop="12dp"
         android:orientation="horizontal" />
 
+    <LinearLayout
+        android:id="@+id/panelDetailRegion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/home_green_card"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/textDetailRegionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#14543B"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textDetailRegionBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="#355D45"
+            android:textSize="13sp" />
+    </LinearLayout>
+
 </LinearLayout>

@@ -22,7 +22,8 @@
               "notices": [
                 "비해당 품목: 택배용 보냉 상자류 등 내부에 알루미늄박, 비닐 등이 부착되어 종이와 분리되지 않는 상자류"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             }
           ]
         },
@@ -48,7 +49,8 @@
                   "when": "배출 요령",
                   "method": "종이팩 전용수거함"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             },
             {
               "heading": "신문지",
@@ -57,7 +59,8 @@
                 "비닐코팅된 광고지, 비닐류, 기타 오물이 섞이지 않도록 함"
               ],
               "notices": [],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             },
             {
               "heading": "책자, 노트, 전단지 등",
@@ -65,7 +68,8 @@
                 "비닐 코팅된 종이, 공책의 스프링, 비닐포장지 등은 제거 후 배출"
               ],
               "notices": [],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             },
             {
               "heading": "종이컵",
@@ -77,7 +81,8 @@
                 "비해당 품목: 양면이 코팅된 종이컵",
                 "1회용컵 반납 시 내용물을 비우고 뚜껑 등 부속품을 분리하여 물로 헹군 후 반납"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             },
             {
               "heading": "기타 종이류",
@@ -87,7 +92,8 @@
               "notices": [
                 "비해당 품목: 알루미늄 등 금속이 박힌 복합소재 종이, 택배전표, 영수증 감열지, 사진용지, 종이호일, 색지, 사용한 화장지, 방수 가공 포스터 등"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             }
           ]
         },
@@ -115,7 +121,8 @@
                   "when": "배출 요령",
                   "method": "유리병 수거함"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -136,7 +143,8 @@
                 "해당 품목 예시: 음료수캔, 맥주캔, 통조림캔 등",
                 "알루미늄 호일은 종량제봉투 등 지자체 조례에 따라 배출"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             },
             {
               "heading": "기타캔류(부탄가스, 살충제용기 등)",
@@ -149,7 +157,8 @@
                 "비해당 품목: 내용물이 남아있는 캔류(락카, 페인트통 등)는 특수규격마대 등 지자체 조례에 따라 배출",
                 "금속재질인 폐배터리(휴대용배터리, 1차 및 충전용 2차 전지 등)는 혼입되지 않도록 전지류로 분류하여 배출"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             }
           ]
         },
@@ -172,7 +181,8 @@
                   "when": "배출 요령",
                   "method": "PET병 전용 수거함"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -195,7 +205,8 @@
                 "해당 품목 예시: 음료용기, 세정용기 등",
                 "비해당 품목: 플라스틱 이외의 재질이 부착된 완구·문구류, 옷걸이, 칫솔, 파일철, 전화기, 낚싯대, 유모차·보행기, CD·DVD, 여행용 트렁크, 골프가방 등은 종량제봉투, 특수규격마대 또는 대형폐기물 처리 등 지자체 조례에 따라 배출"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             }
           ]
         },
@@ -216,7 +227,8 @@
                 "필름·시트형, 랩필름, 각 포장재의 표면적이 50㎠ 미만, 내용물의 용량이 30㎖ 또는 30g 이하인 포장재 등 분리배출 표시를 할 수 없는 포장재 포함",
                 "비해당 품목: 깨끗하게 이물질 제거가 되지 않은 랩필름, 식탁보, 고무장갑, 장판, 돗자리, 섬유류 등(천막, 현수막, 의류, 침구류 등)은 종량제봉투, 특수규격마대 또는 대형폐기물 처리 등 지자체 조례에 따라 배출"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             }
           ]
         },
@@ -237,7 +249,8 @@
                 "해당 품목: 농·수·축산물 포장용 발포스티렌상자, 전자제품 완충재로 사용되는 발포합성수지포장재",
                 "비해당 품목: 타 재질과 코팅 또는 접착된 발포스티렌, 건축용 내·외장재 스티로폼, 음식물이 묻어 있거나 이물질을 제거하기 어려운 경우 등은 종량제봉투, 특수규격마대 또는 대형폐기물 처리 등 지자체 조례에 따라 배출"
               ],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "recycling"
             }
           ]
         },
@@ -254,7 +267,8 @@
                 "기타 의류"
               ],
               "notices": [],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "none"
             },
             {
               "heading": "원단류",
@@ -265,7 +279,8 @@
                 "기타 합성섬유류"
               ],
               "notices": [],
-              "disposals": []
+              "disposals": [],
+              "region_waste_type": "none"
             },
             {
               "heading": "배출 요령",
@@ -279,7 +294,8 @@
                   "when": "배출 요령",
                   "method": "폐의류 전용수거함"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -302,7 +318,8 @@
                   "when": "배출 요령",
                   "method": "전지류 수거함"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -323,7 +340,8 @@
                   "when": "배출 요령",
                   "method": "형광등 분리배출용기"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         }
@@ -351,7 +369,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             }
           ]
         },
@@ -381,7 +400,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             }
           ]
         },
@@ -406,7 +426,8 @@
                   "when": "다량",
                   "method": "특수규격마대"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             },
             {
               "heading": "해당 품목",
@@ -424,7 +445,8 @@
                   "when": "배출 요령",
                   "method": "특수규격마대 또는 대형폐기물"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -443,7 +465,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             },
             {
               "heading": "내용물이 남아있는 캔류(락카, 페인트통 등)",
@@ -456,7 +479,8 @@
                   "when": "배출 요령",
                   "method": "특수규격마대"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             },
             {
               "heading": "폐배터리(휴대용배터리, 1차 및 충전용 2차 전지 등)",
@@ -467,7 +491,8 @@
                   "when": "배출 요령",
                   "method": "전지류로 배출"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -494,7 +519,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             },
             {
               "heading": "해당 품목",
@@ -511,7 +537,8 @@
                   "when": "배출 요령",
                   "method": "대형 폐기물 처리"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -537,7 +564,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             },
             {
               "heading": "해당 품목",
@@ -552,7 +580,8 @@
                   "when": "배출 요령",
                   "method": "대형 폐기물 처리"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -575,7 +604,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             },
             {
               "heading": "건축용 내·외장재 스티로폼",
@@ -586,7 +616,8 @@
                   "when": "배출 요령",
                   "method": "대형 폐기물 처리"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -610,7 +641,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             },
             {
               "heading": "솜이불, 쿠션",
@@ -621,7 +653,8 @@
                   "when": "배출 요령",
                   "method": "대형 폐기물 처리"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -644,7 +677,8 @@
                   "when": "다량",
                   "method": "특수규격마대"
                 }
-              ]
+              ],
+              "region_waste_type": "none"
             }
           ]
         },
@@ -669,7 +703,8 @@
                   "when": "배출 요령",
                   "method": "종량제봉투"
                 }
-              ]
+              ],
+              "region_waste_type": "general"
             }
           ]
         }

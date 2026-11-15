@@ -16,12 +16,14 @@ public final class RecycleDetail {
     private final List<String> lines;
     private final List<String> notices;
     private final List<RecycleDisposal> disposals;
+    private final String regionWasteType;
 
     public RecycleDetail(
             String heading,
             List<String> lines,
             List<String> notices,
-            List<RecycleDisposal> disposals) {
+            List<RecycleDisposal> disposals,
+            String regionWasteType) {
         this.heading = heading == null ? "" : heading.trim();
         this.lines = lines == null
                 ? Collections.<String>emptyList()
@@ -32,6 +34,7 @@ public final class RecycleDetail {
         this.disposals = disposals == null
                 ? Collections.<RecycleDisposal>emptyList()
                 : Collections.unmodifiableList(new ArrayList<>(disposals));
+        this.regionWasteType = regionWasteType;
     }
 
     /** "비대상 품목", "종이팩(살균팩, 멸균팩)" 같은 소제목. */
@@ -52,6 +55,11 @@ public final class RecycleDetail {
     /** 이 안내에서 지켜야 할 배출 방법들. */
     public List<RecycleDisposal> getDisposals() {
         return disposals;
+    }
+
+    /** 지역 정기 일정에 연결할 배출 유형. none은 별도 수거 또는 조건별 배출이다. */
+    public String getRegionWasteType() {
+        return regionWasteType;
     }
 
     public boolean isEmpty() {
