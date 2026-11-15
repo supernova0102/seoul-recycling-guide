@@ -17,8 +17,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.mpteam4.seoulrecyclingguide.adapter.RecycleGuideExpandableAdapter;
 import com.mpteam4.seoulrecyclingguide.data.RecycleGuideRepository;
+import com.mpteam4.seoulrecyclingguide.data.RegionRepository;
 import com.mpteam4.seoulrecyclingguide.model.RecycleGroup;
 import com.mpteam4.seoulrecyclingguide.model.RecycleGuide;
+import com.mpteam4.seoulrecyclingguide.model.RegionArea;
+import com.mpteam4.seoulrecyclingguide.model.RegionSchedule;
 
 import org.json.JSONException;
 
@@ -31,6 +34,7 @@ import java.util.List;
 public class RecycleCategoryActivity extends AppCompatActivity {
 
     private static final String TAG = "RecycleCategoryActivity";
+    private RecycleGuideExpandableAdapter guideAdapter;
 
     public static Intent createIntent(Context context) {
         return new Intent(context, RecycleCategoryActivity.class);
@@ -50,9 +54,58 @@ public class RecycleCategoryActivity extends AppCompatActivity {
 
         applySystemBarInsets(root);
         buttonBack.setOnClickListener(view -> finish());
+        findViewById(R.id.buttonCategoryRegionChange).setOnClickListener(view ->
+                RegionSelection.choose(this, area -> {
+                    RegionSelection.save(this, area);
+                    renderRegion();
+                }));
+        findViewById(R.id.buttonCategoryRegionGuide).setOnClickListener(view ->
+                startActivity(RegionGuideActivity.createIntent(this, null)));
 
         showGuide(categoryList, subtitle, message);
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        renderRegion();
+    }
+
+    private void renderRegion() {
+        TextView areaText = findViewById(R.id.textCategoryRegionArea);
+        TextView dateText = findViewById(R.id.textCategoryRegionDate);
+        View fullGuide = findViewById(R.id.buttonCategoryRegionGuide);
+        RegionArea area = RegionSelection.selected(this);
+
+        if (area == null) {
+            areaText.setText(R.string.category_region_select);
+            dateText.setVisibility(View.GONE);
+            fullGuide.setVisibility(View.GONE);
+            if (guideAdapter != null) {
+                guideAdapter.setRegionData(null, null);
+            }
+            return;
+        }
+
+        areaText.setText(getString(R.string.category_region_area,
+                area.district, RegionSelection.displayLabel(area)));
+        dateText.setText(getString(R.string.category_region_date, area.dataDate));
+        dateText.setVisibility(View.VISIBLE);
+        fullGuide.setVisibility(View.VISIBLE);
+
+        try (RegionRepository repository = new RegionRepository(this)) {
+            List<RegionSchedule> schedules = repository.schedules(area.id);
+            if (guideAdapter != null) {
+                guideAdapter.setRegionData(area, schedules);
+            }
+        } catch (RuntimeException error) {
+            Log.e(TAG, "지역 배출 일정을 읽지 못했습니다.", error);
+            dateText.setText(R.string.region_data_error);
+            if (guideAdapter != null) {
+                guideAdapter.setRegionData(area, null);
+            }
+        }
     }
 
     /** 에셋 파일의 JSON을 읽어서 목록에 연결. */
@@ -62,7 +115,8 @@ public class RecycleCategoryActivity extends AppCompatActivity {
             List<RecycleGroup> groups = RecycleGuideRepository.toGroups(guide);
             int detailCount = RecycleGuideRepository.countDetails(groups);
 
-            categoryList.setAdapter(new RecycleGuideExpandableAdapter(this, groups));
+            guideAdapter = new RecycleGuideExpandableAdapter(this, groups);
+            categoryList.setAdapter(guideAdapter);
             subtitle.setText(
                     "품목 " + groups.size()
                             + "개 · 안내 " + detailCount + "개 · 자료 " + guide.getVersion() + " 기준");
