@@ -1,46 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/notificationSettingsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="#F3FAF5"
+    android:fillViewport="true"
+    android:padding="20dp">
 
-    <Button
-        android:id="@+id/buttonBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="뒤로가기" />
-
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="알림 설정"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:orientation="vertical">
 
-    <Switch
-        android:id="@+id/switchNotifications"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:minHeight="48dp"
-        android:text="배출 알림 받기" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/buttonTestNotification"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="알림 테스트 시작" />
+            <TextView
+                android:id="@+id/buttonBack"
+                android:layout_width="64dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:text="@string/region_back"
+                android:textColor="#17653E"
+                android:textSize="16sp" />
 
-    <TextView
-        android:id="@+id/textNotificationStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="알림을 켜고 테스트 버튼을 눌러주세요." />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/notification_screen_title"
+                android:textColor="#183F2C"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-</LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:text="@string/notification_calendar_subtitle"
+            android:textColor="#60776A"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/home_card"
+            android:orientation="vertical"
+            android:paddingTop="20dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/notification_calendar_title"
+                android:textColor="#203F2F"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <CalendarView
+                android:id="@+id/notificationCalendar"
+                android:layout_width="match_parent"
+                android:layout_height="340dp"
+                android:layout_marginTop="8dp"
+                android:firstDayOfWeek="1"
+                android:theme="@style/NotificationCalendarTheme" />
+
+            <TextView
+                android:id="@+id/textSelectedNotificationDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/home_green_card"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:padding="12dp"
+                android:textColor="#17653E"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/home_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <Switch
+                android:id="@+id/switchNotifications"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="#17653E"
+                android:minHeight="48dp"
+                android:text="@string/notification_enabled_label"
+                android:textColor="#203F2F"
+                android:textSize="17sp"
+                android:theme="@style/NotificationCalendarTheme" />
+
+            <Button
+                android:id="@+id/buttonTestNotification"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#17653E"
+                android:minHeight="48dp"
+                android:text="@string/notification_test_button"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/textNotificationStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/notification_test_ready"
+                android:textColor="#60776A"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:lineSpacingExtra="3dp"
+            android:text="@string/notification_calendar_ui_note"
+            android:textColor="#60776A"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
