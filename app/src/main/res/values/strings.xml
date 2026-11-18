@@ -54,4 +54,12 @@
     <string name="category_region_separate_body">전용 수거함 이용 또는 배출 조건별 처리 품목입니다. 지역 정기 일정 하나로 안내할 수 없어 위 배출 요령을 먼저 확인해 주세요.</string>
     <string name="category_region_schedule_missing">이 지역의 해당 배출 일정 자료가 없습니다. 전체 지역 안내에서 담당 연락처를 확인해 주세요.</string>
     <string name="category_region_exception">미수거일·예외: %1$s</string>
+    <string name="notification_screen_title">알림 설정</string>
+    <string name="notification_calendar_subtitle">달력에서 날짜를 확인해 보세요.</string>
+    <string name="notification_calendar_title">알림 달력</string>
+    <string name="notification_selected_date">선택한 날짜 · %1$s</string>
+    <string name="notification_enabled_label">배출 알림 받기</string>
+    <string name="notification_test_button">알림 테스트 시작</string>
+    <string name="notification_test_ready">알림을 켜고 테스트 버튼을 눌러주세요.</string>
+    <string name="notification_calendar_ui_note">선택한 날짜는 아직 알림 예약에 반영되지 않아요.\n테스트 알림은 기존처럼 10초 뒤에 울려요.</string>
 </resources>

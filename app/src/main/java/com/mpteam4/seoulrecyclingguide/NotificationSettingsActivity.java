@@ -10,12 +10,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.View;
+import android.widget.CalendarView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -25,10 +27,17 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowCompat;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class NotificationSettingsActivity extends Activity {
 
     private long delayMillis = 10_000L;
+    private CalendarView notificationCalendar;
 
     private static final String CHANNEL_ID = "recycling_test";
     private static final int ALARM_REQUEST_CODE = 100;
@@ -37,6 +46,14 @@ public class NotificationSettingsActivity extends Activity {
 
     private NotificationPreferences settings;
     private TextView statusText;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        Configuration configuration = new Configuration(
+                newBase.getResources().getConfiguration());
+        configuration.setLocale(Locale.KOREAN);
+        super.attachBaseContext(newBase.createConfigurationContext(configuration));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +66,8 @@ public class NotificationSettingsActivity extends Activity {
         applySystemBarInsets(
                 findViewById(R.id.notificationSettingsRoot)
         );
+
+        setupCalendar(savedInstanceState);
 
         settings = new NotificationPreferences(this);
 
@@ -87,6 +106,33 @@ public class NotificationSettingsActivity extends Activity {
 
         findViewById(R.id.buttonBack)
                 .setOnClickListener(view -> finish());
+    }
+
+    private void setupCalendar(Bundle savedInstanceState) {
+        notificationCalendar = findViewById(R.id.notificationCalendar);
+        if (savedInstanceState != null) {
+            notificationCalendar.setDate(savedInstanceState.getLong(
+                    "notification_calendar_date", notificationCalendar.getDate()));
+        }
+        updateSelectedDate(notificationCalendar.getDate());
+        notificationCalendar.setOnDateChangeListener((view, year, month, day) -> {
+            Calendar selected = Calendar.getInstance();
+            selected.set(year, month, day);
+            updateSelectedDate(selected.getTimeInMillis());
+        });
+    }
+
+    private void updateSelectedDate(long dateMillis) {
+        SimpleDateFormat format = new SimpleDateFormat("yyyy년 M월 d일 (E)", Locale.KOREAN);
+        TextView selectedDate = findViewById(R.id.textSelectedNotificationDate);
+        selectedDate.setText(getString(R.string.notification_selected_date,
+                format.format(new Date(dateMillis))));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putLong("notification_calendar_date", notificationCalendar.getDate());
+        super.onSaveInstanceState(outState);
     }
 
     private void scheduleTest() {
@@ -203,6 +249,10 @@ public class NotificationSettingsActivity extends Activity {
     }
 
     private void applySystemBarInsets(View root) {
+        WindowCompat.getInsetsController(getWindow(), root)
+                .setAppearanceLightStatusBars(true);
+        WindowCompat.getInsetsController(getWindow(), root)
+                .setAppearanceLightNavigationBars(true);
         final int left = root.getPaddingLeft();
         final int top = root.getPaddingTop();
         final int right = root.getPaddingRight();
@@ -272,11 +322,29 @@ public class NotificationSettingsActivity extends Activity {
                 systemManager.createNotificationChannel(channel);
             }
 
+            // Match launcher behavior so an existing app task can be resumed.
+            Intent openAppIntent = new Intent(context, LoginActivity.class);
+            openAppIntent.setAction(Intent.ACTION_MAIN);
+            openAppIntent.addCategory(Intent.CATEGORY_LAUNCHER);
+            openAppIntent.addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+            );
+
+            PendingIntent openAppOperation = PendingIntent.getActivity(
+                    context,
+                    NOTIFICATION_ID,
+                    openAppIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT
+                            | PendingIntent.FLAG_IMMUTABLE
+            );
+
             NotificationCompat.Builder builder =
                     new NotificationCompat.Builder(
                             context,
                             CHANNEL_ID
                     )
+                            .setContentIntent(openAppOperation)
                             .setSmallIcon(R.drawable.ic_notifications)
                             .setContentTitle("분리배출 알림 테스트")
                             .setContentText("설정한 대기 시간이 지났어요.")
