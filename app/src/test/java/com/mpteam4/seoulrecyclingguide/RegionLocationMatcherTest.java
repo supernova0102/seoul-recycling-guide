@@ -49,6 +49,14 @@ public class RegionLocationMatcherTest {
                 Arrays.asList(first, second), null));
     }
 
+    @Test
+    public void districtReturnedAsSubLocalityIsNotShownAsDong() {
+        assertEquals("", RegionLocationMatcher.dong("중구"));
+        assertEquals("명동", RegionLocationMatcher.dong("명동"));
+        assertEquals("남대문로5가", RegionLocationMatcher.dong("남대문로5가"));
+        assertEquals("", RegionLocationMatcher.dong(null));
+    }
+
     private static RegionArea area(String id, String targetArea) {
         return new RegionArea(id, "광진구", "", targetArea, "", "", "", "",
                 "", "", "");

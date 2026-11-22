@@ -40,6 +40,12 @@ public final class RegionLocationMatcher {
         return mentionsSeoul(locality) || mentionsSeoul(addressLine);
     }
 
+    /** 지오코더가 자치구를 subLocality로 돌려줄 때 동 이름으로 표시하지 않는다. */
+    public static String dong(String subLocality) {
+        String value = clean(subLocality);
+        return value.endsWith("동") || value.endsWith("가") ? value : "";
+    }
+
     /** 동 이름이 정확히 등장하는 후보를 위에 놓되, 같은 구의 후보는 모두 남긴다. */
     public static List<RegionArea> rankedAreas(List<RegionArea> areas, String dong) {
         List<RegionArea> ranked = new ArrayList<>(areas);

@@ -237,8 +237,7 @@ public class RegionLocationActivity extends Activity {
                         address.getAdminArea(), address.getSubAdminArea(),
                         address.getLocality(), addressLine);
                 if (district != null) {
-                    dong = address.getSubLocality() == null
-                            ? "" : address.getSubLocality().trim();
+                    dong = RegionLocationMatcher.dong(address.getSubLocality());
                     break;
                 }
             }
