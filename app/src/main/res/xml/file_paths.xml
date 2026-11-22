@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 카메라 촬영 결과를 캐시 디렉터리에만 쓰도록 제한한다. -->
+<paths>
+    <cache-path
+        name="camera"
+        path="camera/" />
+</paths>

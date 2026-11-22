@@ -43,6 +43,21 @@
             android:exported="true"
             android:label="재활용 배출 안내" />
 
+        <activity
+            android:name=".TrashClassifierActivity"
+            android:exported="true"
+            android:label="AI 품목 분류" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
     </application>
 
 </manifest>
