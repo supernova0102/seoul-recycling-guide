@@ -85,6 +85,9 @@ public class MainActivity extends Activity {
                     startActivity(intent);
                 });
 
+        findViewById(R.id.cardTrashClassifier).setOnClickListener(view ->
+                startActivity(new Intent(MainActivity.this, TrashClassifierActivity.class)));
+
         // Open notification settings.
         findViewById(R.id.navNotifications)
                 .setOnClickListener(view ->
@@ -497,4 +500,5 @@ public class MainActivity extends Activity {
         );
     }
 }
+
 
