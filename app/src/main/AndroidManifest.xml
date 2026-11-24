@@ -17,6 +17,7 @@
         <activity
             android:name=".RegionGuideActivity"
             android:exported="false" />
+        <activity android:name=".NotificationConfirmationActivity" android:exported="false" />
         <activity
             android:name=".NotificationSettingsActivity"
             android:exported="false" />
@@ -61,3 +62,4 @@
     </application>
 
 </manifest>
+

@@ -205,6 +205,10 @@ public class NotificationSettingsActivity extends Activity {
                     operation
             );
 
+            Intent confirmation = new Intent(this, NotificationConfirmationActivity.class);
+            confirmation.putExtra("selected_date", notificationCalendar.getDate());
+            startActivity(confirmation);
+
             statusText.setText(
                     (delayMillis / 1000.0)
                             + "초 후로 예약했어요. 홈으로 나가도 됩니다."

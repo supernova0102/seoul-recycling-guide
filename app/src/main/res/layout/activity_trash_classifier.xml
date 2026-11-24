@@ -41,7 +41,7 @@
                     android:gravity="center"
                     android:text="‹"
                     android:textColor="#14543B"
-                    android:textSize="26sp" />
+                    android:textSize="28sp" />
 
                 <TextView
                     android:layout_width="0dp"
