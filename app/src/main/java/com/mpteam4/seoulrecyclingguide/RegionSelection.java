@@ -3,6 +3,7 @@ package com.mpteam4.seoulrecyclingguide;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -75,6 +76,22 @@ public final class RegionSelection {
             Activity activity,
             Consumer<RegionArea> onSelected
     ) {
+        choose(activity, onSelected, true);
+    }
+
+    /** 위치 찾기 화면에서 다시 수동 선택을 열 때는 위치 화면을 중첩하지 않는다. */
+    public static void chooseManual(
+            Activity activity,
+            Consumer<RegionArea> onSelected
+    ) {
+        choose(activity, onSelected, false);
+    }
+
+    private static void choose(
+            Activity activity,
+            Consumer<RegionArea> onSelected,
+            boolean allowLocation
+    ) {
         List<String> districts;
 
         try (RegionRepository repository =
@@ -105,12 +122,17 @@ public final class RegionSelection {
                 checked
         );
 
-        AlertDialog dialog = new AlertDialog.Builder(activity)
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle("① 구 선택")
                 .setSingleChoiceItems(adapter, checked, null)
                 .setPositiveButton("다음", null)
-                .setNegativeButton("취소", null)
-                .create();
+                .setNegativeButton("취소", null);
+        if (allowLocation) {
+            builder.setNeutralButton(R.string.region_location_action,
+                    (ignored, which) -> activity.startActivity(
+                            new Intent(activity, RegionLocationActivity.class)));
+        }
+        AlertDialog dialog = builder.create();
 
         dialog.setOnShowListener(ignored -> {
             ListView list = dialog.getListView();
@@ -143,7 +165,8 @@ public final class RegionSelection {
                         activity,
                         district,
                         current,
-                        onSelected
+                        onSelected,
+                        allowLocation
                 )) {
                     dialog.dismiss();
                 }
@@ -157,7 +180,8 @@ public final class RegionSelection {
             Activity activity,
             String district,
             RegionArea current,
-            Consumer<RegionArea> onSelected
+            Consumer<RegionArea> onSelected,
+            boolean allowLocation
     ) {
         List<RegionArea> areas;
 
@@ -249,7 +273,7 @@ public final class RegionSelection {
                     AlertDialog.BUTTON_NEUTRAL
             ).setOnClickListener(view -> {
                 dialog.dismiss();
-                choose(activity, onSelected);
+                choose(activity, onSelected, allowLocation);
             });
         });
 
