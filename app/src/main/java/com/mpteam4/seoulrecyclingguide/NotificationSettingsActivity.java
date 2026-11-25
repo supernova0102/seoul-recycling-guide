@@ -607,16 +607,30 @@ public class NotificationSettingsActivity extends Activity {
             initial.set(Calendar.HOUR_OF_DAY, 20);
             initial.set(Calendar.MINUTE, 0);
         }
-        TimePickerDialog picker = new TimePickerDialog(this, R.style.NotificationCalendarTheme, (view, hour, minute) -> {
-            date.set(Calendar.HOUR_OF_DAY, hour);
-            date.set(Calendar.MINUTE, minute);
-            pendingWeeklyRule = null;
-            pendingReminderAt = date.getTimeInMillis();
-            savePendingReminder(true);
-        }, initial.get(Calendar.HOUR_OF_DAY), initial.get(Calendar.MINUTE), true);
-        SimpleDateFormat label = new SimpleDateFormat("M월 d일", Locale.KOREAN);
-        label.setTimeZone(DisposalCalendar.SEOUL);
-        picker.setTitle(getString(R.string.notification_reminder_picker, label.format(date.getTime())));
+        TimePickerDialog picker = new TimePickerDialog(this,
+                R.style.NotificationCalendarTheme,
+                (view, hour, minute) -> {
+
+                    date.set(Calendar.HOUR_OF_DAY, hour);
+                    date.set(Calendar.MINUTE, minute);
+
+                    pendingWeeklyRule = null;
+                    pendingReminderAt = date.getTimeInMillis();
+
+                    Intent intent = new Intent(
+                            NotificationSettingsActivity.this,
+                            NotificationConfirmationActivity.class
+                    );
+
+                    intent.putExtra("selected_date", date.getTimeInMillis());
+
+                    startActivity(intent);
+
+                },
+                initial.get(Calendar.HOUR_OF_DAY),
+                initial.get(Calendar.MINUTE),
+                true
+        );
         picker.show();
     }
 
