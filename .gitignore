@@ -38,3 +38,6 @@ google-services.json
 
 # Python data preparation tools
 __pycache__/
+
+# 데모용 예제 LiteRT 모델(빌드 시 syncTrashModel 태스크가 채워 넣는다)
+app/src/main/assets/models/trash_model.tflite
