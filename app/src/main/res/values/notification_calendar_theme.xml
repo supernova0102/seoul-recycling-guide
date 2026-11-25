@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="NotificationCalendarTheme" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="NotificationCalendarTheme" parent="android:Theme.Material.Light.Dialog.Alert">
         <item name="android:colorAccent">#17653E</item>
     </style>
 </resources>

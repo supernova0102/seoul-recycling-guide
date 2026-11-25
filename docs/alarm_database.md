@@ -9,9 +9,12 @@
 
 기존 `region_disposal.json`과 `data/recycle_guide.json`을 읽어 생성한 SQLite DB다.
 새로운 서버나 외부 의존성은 필요하지 않다. 원본 JSON과 기존 `region_disposal.db`는 변경하지 않는다.
-DB는 앱 자산에 포함되지만, 현재 앱의 Repository·달력·AlarmManager에 연결하거나 기존 설정을 옮기지는 않았다.
-Android에서 이용할 때는 assets의 파일을 앱 내부 databases 경로로 복사해 SQLiteDatabase로 연다.
-`notification_setting`을 쓸 경우 복사본에 저장하며, 자산 갱신 때 사용자 설정을 덮어쓰지 않아야 한다.
+현재 알림 화면의 `AlarmScheduleRepository`가 이 DB를 읽어 달력과 선택일 시간대에 표시한다.
+자산의 SHA-256을 파일명에 넣은 캐시 복사본을 읽기 전용으로 열어, 자산 갱신 시 이전 복사본과 구분한다.
+달력에서 선택한 날짜의 1회 알림은 AlarmManager로 예약하고, 날짜별 시각은 앱 설정에 저장한다. 이 사용자 지정 알림은 지역별 배출 일정과 독립적으로 동작한다.
+달력의 기본 지역은 `RegionSelection.selected()`에서 가져온다. 화면 안의 지역 변경은 메인 설정을 덮어쓰지 않는다.
+선택 품목은 `NotificationPreferences`의 `calendar_category_ids` 문자열 집합으로 여러 개 저장한다.
+`notification_setting` 테이블은 향후 단일 예약 설정용 구조이며 현재 달력 선택에는 사용하지 않는다.
 
 ## 시간과 데이터 해석
 
@@ -22,7 +25,9 @@ Android에서 이용할 때는 assets의 파일을 앱 내부 databases 경로�
 - `end_day_offset=1`이면 종료는 시작 요일의 다음 날이다. 2400·24:00은 다음 날 00:00으로 보존한다.
 - 시각은 **배출 가능 시간대**이며 실제 수거차 도착 시각이 아니다. 기본 알림 시점은 배출 시작 시각으로 사용할 수 있다.
 - 타임존은 Asia/Seoul이다. DB는 주간 규칙을 보관하며 다음 실제 날짜·딜레이 계산은 추후 예약 코드에서 한다.
-- 공휴일·미수거일은 원문을 `region.remarks`에 그대로 저장한다. 날짜를 자동으로 빼거나 공휴일 달력을 만들지 않는다.
+- 공휴일·미수거일은 원문을 `region.remarks`에 저장한다. 알림 화면은 주간 일정에 날짜를 배정할 때 지역 비고의 공휴일 당일·전날, 설·추석(설 대체공휴일 포함), 노동절 예외를 적용한다. 수·목 조건은 공휴일의 요일에 적용한다.
+- 이미 저장된 월별 공휴일 자료와 2026~2027년 내장 자료를 사용한다. 지역 비고에 임시공휴일 예외가 명시된 경우 저장된 자료에서 임시공휴일로 표시된 날짜에 적용한다. 다음 달 1일에 따라 이번 달 마지막 날이 제외될 수 있으므로 다음 달 자료도 읽는다.
+- 내장 자료는 [2026년 월력요항](https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=202), [2027년 월력요항](https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431)과 [노동절·제헌절 공휴일 지정 발표](https://openminister.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&category=&cntId=4250&mode=view&pageIdx=12)를 사용한다. 내려받은 자료가 없는 달의 초기 표시와 오프라인 표시를 위한 자료다.
 - 원본 자료 기준일은 `source_date`에 남긴다. 생성 시 최신 공식 규칙을 재검증하지 않았으며 오래된 자료도 존재한다.
 - `metadata`에는 입력 자산의 SHA-256과 데이터 해석 정책을 기록한다.
 
@@ -67,7 +72,7 @@ ORDER BY iso_weekday;
 
 예: 장위2동 관리구역 `202530700000400020` + 플라스틱 용기 `mr_06_plastic_container`.
 현재 자산에서는 월·수·금 18:00~20:00이며, 재활용 공통 일정 참조 상태다.
-공휴일 관련 원문 비고는 자동 제외하지 않고 그대로 반환한다.
+SQL 조회는 주간 규칙과 공휴일 비고 원문을 반환한다. 날짜별 제외는 알림 화면의 달력 계산에서 적용한다.
 
 ```sql
 INSERT OR REPLACE INTO notification_setting
@@ -76,4 +81,4 @@ VALUES (1, ?, ?, 1, 0);
 ```
 
 설정은 항상 id=1을 사용해 한 개만 보관한다. minutes_before=0이면 배출 시작 시각 기준이다.
-사용자 설정을 저장한 뒤 실제 시스템 알람을 예약·변경·해제하는 연결은 별도 구현 사항이다.
+위 SQL 설정은 향후 배출 일정 기반 리마인드용이다. 달력에서 정한 1회 알림은 앱 설정에 날짜별로 저장한다.

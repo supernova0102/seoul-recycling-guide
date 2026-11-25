@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="#F3FAF5"
     android:fillViewport="true"
-    android:padding="20dp">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,19 +17,17 @@
             android:layout_height="56dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-
             <TextView
                 android:id="@+id/buttonBack"
                 android:layout_width="64dp"
                 android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="?android:attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:text="@string/region_back"
                 android:textColor="#17653E"
                 android:textSize="16sp" />
-
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -43,8 +41,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="20dp"
+            android:layout_marginBottom="16dp"
             android:text="@string/notification_calendar_subtitle"
             android:textColor="#60776A"
             android:textSize="14sp" />
@@ -52,91 +49,283 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/home_card"
+            android:layout_marginBottom="16dp"
             android:orientation="vertical"
-            android:paddingTop="20dp"
-            android:paddingBottom="16dp">
-
+            android:background="@drawable/home_card"
+            android:padding="16dp">
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:text="@string/notification_calendar_title"
+                android:text="@string/notification_weekly_title"
                 android:textColor="#203F2F"
                 android:textSize="18sp"
                 android:textStyle="bold" />
-
-            <CalendarView
-                android:id="@+id/notificationCalendar"
-                android:layout_width="match_parent"
-                android:layout_height="340dp"
-                android:layout_marginTop="8dp"
-                android:firstDayOfWeek="1"
-                android:theme="@style/NotificationCalendarTheme" />
-
             <TextView
-                android:id="@+id/textSelectedNotificationDate"
+                android:id="@+id/textWeeklySummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/home_green_card"
-                android:gravity="center"
-                android:minHeight="48dp"
-                android:padding="12dp"
+                android:layout_marginTop="4dp"
+                android:textColor="#416353"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/textWeeklyNext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:accessibilityLiveRegion="polite"
                 android:textColor="#17653E"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textSize="14sp"
+                android:visibility="gone" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/buttonEditWeekly"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="#17653E"
+                    android:minHeight="48dp"
+                    android:text="@string/notification_weekly_set"
+                    android:textColor="#FFFFFF" />
+                <Button
+                    android:id="@+id/buttonDisableWeekly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="#E5F2E9"
+                    android:minHeight="48dp"
+                    android:text="@string/notification_weekly_disable"
+                    android:textColor="#205337"
+                    android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
             android:background="@drawable/home_card"
             android:orientation="vertical"
-            android:padding="20dp">
-
-            <Switch
-                android:id="@+id/switchNotifications"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:buttonTint="#17653E"
-                android:minHeight="48dp"
-                android:text="@string/notification_enabled_label"
-                android:textColor="#203F2F"
-                android:textSize="17sp"
-                android:theme="@style/NotificationCalendarTheme" />
-
-            <Button
-                android:id="@+id/buttonTestNotification"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="#17653E"
-                android:minHeight="48dp"
-                android:text="@string/notification_test_button"
-                android:textColor="#FFFFFF" />
-
+            android:padding="16dp">
             <TextView
-                android:id="@+id/textNotificationStatus"
+                android:id="@+id/textCalendarRegionOrigin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#60776A"
+                android:textSize="12sp" />
+            <TextView
+                android:id="@+id/textCalendarRegion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:textColor="#183F2C"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/buttonCalendarRegion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="#E7F3EB"
+                    android:minHeight="48dp"
+                    android:text="@string/region_change"
+                    android:textColor="#17653E" />
+                <Button
+                    android:id="@+id/buttonCalendarUseMain"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="#E7F3EB"
+                    android:minHeight="48dp"
+                    android:text="@string/notification_calendar_use_main"
+                    android:textColor="#17653E" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/textCalendarCategories"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/notification_test_ready"
-                android:textColor="#60776A"
-                android:textSize="13sp" />
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:textColor="#203F2F"
+                android:textSize="14sp" />
+            <Button
+                android:id="@+id/buttonCalendarCategories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#17653E"
+                android:minHeight="48dp"
+                android:text="@string/notification_calendar_choose_categories"
+                android:textColor="#FFFFFF" />
         </LinearLayout>
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="8dp"
-            android:lineSpacingExtra="3dp"
-            android:text="@string/notification_calendar_ui_note"
-            android:textColor="#60776A"
-            android:textSize="12sp" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/home_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="4dp"
+                android:text="@string/notification_calendar_title"
+                android:textColor="#203F2F"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/buttonCalendarPrevious"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:contentDescription="@string/notification_calendar_previous"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#17653E"
+                    android:textSize="30sp" />
+                <TextView
+                    android:id="@+id/textCalendarMonth"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:textColor="#183F2C"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/buttonCalendarToday"
+                    android:layout_width="44dp"
+                    android:layout_height="48dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/notification_calendar_today"
+                    android:textColor="#17653E"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/buttonCalendarNext"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:contentDescription="@string/notification_calendar_next"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textColor="#17653E"
+                    android:textSize="30sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/calendarWeekdays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+            <GridLayout
+                android:id="@+id/notificationCalendarGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="7" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/notification_calendar_legend"
+                android:textColor="#60776A"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/home_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:id="@+id/textSelectedNotificationDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#17653E"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:id="@+id/reminderActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/textReminderStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:textColor="#416353"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/textWeeklyOnDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#17653E"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/buttonSetReminder"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:backgroundTint="#17653E"
+                        android:minHeight="48dp"
+                        android:text="@string/notification_reminder_set"
+                        android:textColor="#FFFFFF" />
+                    <Button
+                        android:id="@+id/buttonRemoveReminder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:backgroundTint="#E5F2E9"
+                        android:minHeight="48dp"
+                        android:text="@string/notification_reminder_remove"
+                        android:textColor="#205337"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/calendarDaySchedules"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+            <TextView
+                android:id="@+id/textCalendarNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="#796337"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
