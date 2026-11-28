@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
                 findViewById(R.id.containerTodayCategories);
 
         View root = findViewById(R.id.mainRoot);
-        applySystemBarInsets(root);
+        applySystemBarInsets(root, findViewById(R.id.homeBottomBar));
 
         // Change region using the existing selector.
         findViewById(R.id.buttonChangeRegion)
@@ -469,11 +469,16 @@ public class MainActivity extends Activity {
         );
     }
 
-    private void applySystemBarInsets(View root) {
+    /**
+     * 상태바와 노치 inset은 루트에 적용하고, 내비게이션 바 inset은 하단 메뉴 바에 적용한다.
+     * 하단 바가 자기 배경으로 inset 영역까지 덮어야 화면 아래 끝까지 바가 이어진다.
+     */
+    private void applySystemBarInsets(View root, View bottomBar) {
         final int initialLeft = root.getPaddingLeft();
         final int initialTop = root.getPaddingTop();
         final int initialRight = root.getPaddingRight();
         final int initialBottom = root.getPaddingBottom();
+        final int initialBarBottom = bottomBar.getPaddingBottom();
 
         ViewCompat.setOnApplyWindowInsetsListener(
                 root,
@@ -488,7 +493,14 @@ public class MainActivity extends Activity {
                             initialLeft + bars.left,
                             initialTop + bars.top,
                             initialRight + bars.right,
-                            initialBottom + bars.bottom
+                            initialBottom
+                    );
+
+                    bottomBar.setPadding(
+                            bottomBar.getPaddingLeft(),
+                            bottomBar.getPaddingTop(),
+                            bottomBar.getPaddingRight(),
+                            initialBarBottom + bars.bottom
                     );
 
                     return insets;

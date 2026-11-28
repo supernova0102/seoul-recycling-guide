@@ -386,6 +386,7 @@
 
     <!-- Fixed bottom navigation -->
     <LinearLayout
+        android:id="@+id/homeBottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFFFFF"

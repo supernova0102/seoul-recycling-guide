@@ -2,6 +2,7 @@ package com.mpteam4.seoulrecyclingguide;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -10,6 +11,7 @@ import android.widget.ExpandableListView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -43,7 +45,13 @@ public class RecycleCategoryActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        // 시스템이 다크 모드여도 이 앱의 배경은 항상 밝은 색이므로
+        // 상태바/내비바 아이콘은 항상 검정으로 둔다 (다른 액티비티와 동일).
+        EdgeToEdge.enable(
+                this,
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+                SystemBarStyle.light(Color.TRANSPARENT, Color.argb(0x40, 0, 0, 0))
+        );
         setContentView(R.layout.activity_recycle_category);
 
         View root = findViewById(R.id.recycleRoot);

@@ -1,6 +1,7 @@
 package com.mpteam4.seoulrecyclingguide;
 
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -15,6 +16,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
@@ -76,7 +78,13 @@ public class TrashClassifierActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        // 시스템이 다크 모드여도 이 앱의 배경은 항상 밝은 색이므로
+        // 상태바/내비바 아이콘은 항상 검정으로 둔다 (다른 액티비티와 동일).
+        EdgeToEdge.enable(
+                this,
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+                SystemBarStyle.light(Color.TRANSPARENT, Color.argb(0x40, 0, 0, 0))
+        );
         setContentView(R.layout.activity_trash_classifier);
 
         applySystemBarInsets(findViewById(R.id.classifierRoot));

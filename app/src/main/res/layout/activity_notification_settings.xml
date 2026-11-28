@@ -3,7 +3,7 @@
     android:id="@+id/notificationSettingsRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F3FAF5"
+    android:background="@color/app_background"
     android:fillViewport="true"
     android:padding="16dp">
 

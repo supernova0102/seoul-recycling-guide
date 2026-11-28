@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- 모든 액티비티의 공통 배경색. 상태바/내비바가 이 색과 같아 보인다. -->
+    <color name="app_background">#FFF3FAF5</color>
 </resources>
