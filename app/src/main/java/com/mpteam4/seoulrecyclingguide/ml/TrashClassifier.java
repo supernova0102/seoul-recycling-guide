@@ -29,8 +29,13 @@ import java.util.List;
  * <p>모델 출력은 라벨이 아니라 {@code float[]} 벡터이므로, 이름은
  * {@link #LABELS_FILE} (또는 모델 메타데이터)에서 인덱스 순서대로 읽어 붙인다.
  *
- * <p>라벨 개수만큼의 앞쪽 인덱스만 사용한다. 직접 학습한 모델로 교체하면
- * 출력 차원과 라벨 개수가 같아져 그대로 전체를 사용하게 된다.
+ * <p>전처리는 학습 스크립트(src/train.py + scripts/prepare_cache.sh)와 동일하게 맞춘다.
+ * <ul>
+ *   <li>224×224 direct resize <b>Lanczos3</b> — 학습 캐시가 ImageMagick 기본 필터(Lanczos)로
+ *       만들어졌기 때문. bilinear 로 줄이면 같은 사진에도 확률이 크게 달라진다(실측 30% ↔ 84%).</li>
+ *   <li>{@code (p / 255 - 0.498) / 0.502} — 학습의 Normalize(mean=0.498, std=0.502) 와 동일</li>
+ *   <li>NHWC(float32) 로 RGB 순서 그대로 기록</li>
+ * </ul>
  */
 public final class TrashClassifier implements AutoCloseable {
 
@@ -45,11 +50,20 @@ public final class TrashClassifier implements AutoCloseable {
 
     /** EfficientNet-Lite0 입력 크기. 모델을 교체하면 이 값도 함께 맞춰야 한다. */
     private static final int INPUT_SIZE = 224;
-    /** EfficientNet 계열 전처리: (pixel - mean) / std. */
-    private static final float NORMALIZE_MEAN = 127.5f;
-    private static final float NORMALIZE_STD = 127.5f;
+
+    /**
+     * 학습과 동일한 정규화 상수.
+     *
+     * <p>train.py / predict_image.py: {@code transforms.Normalize((0.498,0.498,0.498),
+     * (0.502,0.502,0.502))} → {@code (p/255 - 0.498) / 0.502}.
+     */
+    private static final float NORMALIZE_MEAN = 0.498f;
+    private static final float NORMALIZE_STD = 0.502f;
 
     private static final int TOP_K = 3;
+
+    /** 출력 합이 1 에서 이 값 이상 벗어나면 softmax 가 없는(logit) 모델로 보고 직접 softmax 한다. */
+    private static final float SOFTMAX_TOLERANCE = 0.05f;
 
     private final AssetManager assets;
 
@@ -61,7 +75,7 @@ public final class TrashClassifier implements AutoCloseable {
         this.assets = context.getApplicationContext().getAssets();
     }
 
-    /** 분류 결과 1건(라벨 + 확신도). */
+    /** 분류 결과 1건(라벨 + 확률). */
     public static final class Prediction {
         public final String label;
         public final float score;
@@ -78,10 +92,15 @@ public final class TrashClassifier implements AutoCloseable {
         public final long inferenceTimeMs;
         /** 실제로 사용한 출력 인덱스 수(= min(라벨 수, 출력 차원)). */
         public final int usedCount;
-        /** 모델의 전체 출력 차원(예제 모델은 1000). */
+        /** 모델의 전체 출력 차원. */
         public final int outputCount;
 
-        Result(List<Prediction> predictions, long inferenceTimeMs, int usedCount, int outputCount) {
+        Result(
+                List<Prediction> predictions,
+                long inferenceTimeMs,
+                int usedCount,
+                int outputCount
+        ) {
             this.predictions = predictions;
             this.inferenceTimeMs = inferenceTimeMs;
             this.usedCount = usedCount;
@@ -127,8 +146,9 @@ public final class TrashClassifier implements AutoCloseable {
     /**
      * 사진 한 장을 분류한다.
      *
-     * <p>앞쪽 {@code min(라벨 수, 출력 차원)} 개 인덱스만 후보로 보고, 그 안에서 합계 1로
-     * 재정규화한 뒤 상위 {@link #TOP_K} 개를 돌려준다.
+     * <p>앞쪽 {@code min(라벨 수, 출력 차원)} 개 인덱스만 후보로 보고 상위 {@link #TOP_K} 개를
+     * 돌려준다. 점수는 모델 출력 확률을 <b>재정규화 없이 그대로</b> 쓴다(합이 1이 아니면
+     * softmax 미포함 모델로 보고 직접 softmax).
      */
     public synchronized Result classify(Bitmap photo) throws LiteRtException {
         CompiledModel current = model;
@@ -138,10 +158,14 @@ public final class TrashClassifier implements AutoCloseable {
 
         long startTime = SystemClock.uptimeMillis();
 
-        Bitmap square = Bitmap.createScaledBitmap(photo, INPUT_SIZE, INPUT_SIZE, true);
-        float[] input = normalize(square);
-        if (square != photo) {
-            square.recycle();
+        Bitmap square = LanczosResizer.resize(photo, INPUT_SIZE);
+        float[] input;
+        try {
+            input = normalize(square);
+        } finally {
+            if (square != photo) {
+                square.recycle();
+            }
         }
 
         float[] output;
@@ -160,23 +184,26 @@ public final class TrashClassifier implements AutoCloseable {
             }
         }
 
+        float rawSum = 0f;
+        float rawMax = Float.NEGATIVE_INFINITY;
+        for (float value : output) {
+            rawSum += value;
+            rawMax = Math.max(rawMax, value);
+        }
+        boolean wasProbability = Math.abs(rawSum - 1f) <= SOFTMAX_TOLERANCE && rawMax <= 1f + 1e-3f;
+        float[] scores = wasProbability ? output : softmax(output, rawMax);
+
         List<String> currentLabels = labels;
         int limit = currentLabels.isEmpty()
-                ? output.length
-                : Math.min(currentLabels.size(), output.length);
-
-        float total = 0f;
-        for (int index = 0; index < limit; index++) {
-            total += output[index];
-        }
+                ? scores.length
+                : Math.min(currentLabels.size(), scores.length);
 
         List<Prediction> predictions = new ArrayList<>(limit);
         for (int index = 0; index < limit; index++) {
-            float score = total > 0f ? output[index] / total : 0f;
             String label = index < currentLabels.size()
                     ? currentLabels.get(index)
                     : "class " + index;
-            predictions.add(new Prediction(label, score));
+            predictions.add(new Prediction(label, scores[index]));
         }
 
         predictions.sort((left, right) -> Float.compare(right.score, left.score));
@@ -185,9 +212,11 @@ public final class TrashClassifier implements AutoCloseable {
         );
 
         long inferenceTimeMs = SystemClock.uptimeMillis() - startTime;
-        Log.i(TAG, "분류 완료: " + inferenceTimeMs + "ms, 사용 인덱스 " + limit + "/" + output.length);
+        Log.i(TAG, "분류 완료: " + inferenceTimeMs + "ms, 사용 인덱스 " + limit
+                + "/" + scores.length + ", 출력 합계 " + rawSum
+                + (wasProbability ? " (softmax)" : " (logit→softmax 적용)"));
 
-        return new Result(top, inferenceTimeMs, limit, output.length);
+        return new Result(top, inferenceTimeMs, limit, scores.length);
     }
 
     @Override
@@ -197,6 +226,44 @@ public final class TrashClassifier implements AutoCloseable {
         if (current != null) {
             current.close();
         }
+    }
+
+    // ---------------------------------------------------------------------------
+    // 전처리 (학습과 동일하게 유지할 것)
+    // ---------------------------------------------------------------------------
+
+    private static float[] normalize(Bitmap image) {
+        int width = image.getWidth();
+        int height = image.getHeight();
+        int pixelCount = width * height;
+        int[] pixels = new int[pixelCount];
+        float[] output = new float[pixelCount * 3];
+
+        image.getPixels(pixels, 0, width, 0, 0, width, height);
+        for (int index = 0; index < pixelCount; index++) {
+            int pixel = pixels[index];
+            int offset = index * 3;
+            output[offset] = (Color.red(pixel) / 255f - NORMALIZE_MEAN) / NORMALIZE_STD;
+            output[offset + 1] = (Color.green(pixel) / 255f - NORMALIZE_MEAN) / NORMALIZE_STD;
+            output[offset + 2] = (Color.blue(pixel) / 255f - NORMALIZE_MEAN) / NORMALIZE_STD;
+        }
+        return output;
+    }
+
+    private static float[] softmax(float[] logits, float max) {
+        float[] result = new float[logits.length];
+        double total = 0.0;
+        for (int index = 0; index < logits.length; index++) {
+            result[index] = (float) Math.exp(logits[index] - max);
+            total += result[index];
+        }
+        if (total <= 0.0) {
+            return result;
+        }
+        for (int index = 0; index < logits.length; index++) {
+            result[index] = (float) (result[index] / total);
+        }
+        return result;
     }
 
     // ---------------------------------------------------------------------------
@@ -259,27 +326,5 @@ public final class TrashClassifier implements AutoCloseable {
             buffer.write(chunk, 0, read);
         }
         return buffer.toByteArray();
-    }
-
-    // ---------------------------------------------------------------------------
-    // 전처리
-    // ---------------------------------------------------------------------------
-
-    private static float[] normalize(Bitmap image) {
-        int width = image.getWidth();
-        int height = image.getHeight();
-        int pixelCount = width * height;
-        int[] pixels = new int[pixelCount];
-        float[] output = new float[pixelCount * 3];
-
-        image.getPixels(pixels, 0, width, 0, 0, width, height);
-        for (int index = 0; index < pixelCount; index++) {
-            int pixel = pixels[index];
-            int offset = index * 3;
-            output[offset] = (Color.red(pixel) - NORMALIZE_MEAN) / NORMALIZE_STD;
-            output[offset + 1] = (Color.green(pixel) - NORMALIZE_MEAN) / NORMALIZE_STD;
-            output[offset + 2] = (Color.blue(pixel) - NORMALIZE_MEAN) / NORMALIZE_STD;
-        }
-        return output;
     }
 }
