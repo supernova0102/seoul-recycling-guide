@@ -13,6 +13,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -46,7 +47,6 @@ public class TrashClassifierActivity extends AppCompatActivity {
 
     private ImageView imagePreview;
     private TextView textPreviewPlaceholder;
-    private TextView textClassifyStatus;
     private TextView textResultTitle;
     private LinearLayout containerResults;
 
@@ -60,7 +60,7 @@ public class TrashClassifierActivity extends AppCompatActivity {
                 if (Boolean.TRUE.equals(saved) && uri != null) {
                     handleImage(uri);
                 } else {
-                    setStatus("촬영을 취소했어요.");
+                    Log.d(TAG, "촬영 취소");
                 }
             });
 
@@ -69,7 +69,7 @@ public class TrashClassifierActivity extends AppCompatActivity {
                 if (uri != null) {
                     handleImage(uri);
                 } else {
-                    setStatus("파일을 선택하지 않았어요.");
+                    Log.d(TAG, "파일 선택 취소");
                 }
             });
 
@@ -85,8 +85,6 @@ public class TrashClassifierActivity extends AppCompatActivity {
 
         imagePreview = findViewById(R.id.imagePreview);
         textPreviewPlaceholder = findViewById(R.id.textPreviewPlaceholder);
-        textClassifyStatus = findViewById(R.id.textClassifyStatus);
-        textClassifyStatus.setVisibility(View.INVISIBLE);
         textResultTitle = findViewById(R.id.textResultTitle);
         containerResults = findViewById(R.id.containerResults);
 
@@ -113,19 +111,15 @@ public class TrashClassifierActivity extends AppCompatActivity {
     // ---------------------------------------------------------------------------
 
     private void warmUpModel() {
-        setStatus("모델을 준비하는 중…");
+        Log.d(TAG, "모델 준비 중");
         inferenceExecutor.execute(() -> {
             classifier.load();
-            boolean ready = classifier.isReady();
-            String message;
-            if (ready) {
-                int labelCount = classifier.labels().size();
-                message = "모델 준비 완료 · 라벨 " + labelCount + "개"
-                        + " (앞 " + labelCount + "개 인덱스만 사용)";
+            if (classifier.isReady()) {
+                Log.d(TAG, "모델 준비 완료 (라벨 " + classifier.labels().size() + ")");
             } else {
-                message = "모델을 불러오지 못했어요: " + classifier.errorMessage();
+                Log.e(TAG, "모델 로드 실패: " + classifier.errorMessage());
+                toast("모델 로드 실패: " + classifier.errorMessage());
             }
-            mainHandler.post(() -> setStatus(message));
         });
     }
 
@@ -137,7 +131,7 @@ public class TrashClassifierActivity extends AppCompatActivity {
         try {
             File directory = new File(getCacheDir(), "camera");
             if (!directory.exists() && !directory.mkdirs()) {
-                throw new IllegalStateException("촬영 임시 폴더를 만들 수 없습니다.");
+                throw new IllegalStateException("촬영 임시 폴더 생성 실패");
             }
             File target = new File(directory, "capture_" + System.currentTimeMillis() + ".jpg");
             pendingCameraUri = FileProvider.getUriForFile(
@@ -145,16 +139,16 @@ public class TrashClassifierActivity extends AppCompatActivity {
                     getPackageName() + ".fileprovider",
                     target
             );
-            setStatus("카메라 앱에서 사진을 찍어주세요…");
+            Log.d(TAG, "카메라 실행: " + target.getName());
             takePictureLauncher.launch(pendingCameraUri);
         } catch (Exception error) {
-            Log.e(TAG, "카메라를 실행하지 못했습니다.", error);
-            setStatus("카메라를 실행하지 못했어요: " + messageOf(error));
+            Log.e(TAG, "카메라 실행 실패", error);
+            toast("카메라 실행 실패: " + messageOf(error));
         }
     }
 
     private void handleImage(Uri uri) {
-        setStatus("이미지를 불러와 분류하는 중…");
+        Log.d(TAG, "분류 시작: " + uri);
         inferenceExecutor.execute(() -> {
             Bitmap bitmap = null;
             TrashClassifier.Result result = null;
@@ -169,7 +163,7 @@ public class TrashClassifierActivity extends AppCompatActivity {
                 }
                 result = classifier.classify(bitmap);
             } catch (Exception failure) {
-                Log.e(TAG, "분류에 실패했습니다.", failure);
+                Log.e(TAG, "분류 실패", failure);
                 error = messageOf(failure);
             }
             Bitmap decoded = bitmap;
@@ -192,6 +186,7 @@ public class TrashClassifierActivity extends AppCompatActivity {
         }
 
         if (bitmap != null) {
+            Log.d(TAG, "미리보기 " + bitmap.getWidth() + "x" + bitmap.getHeight());
             releasePreview();
             previewBitmap = bitmap;
             imagePreview.setImageBitmap(bitmap);
@@ -203,7 +198,7 @@ public class TrashClassifierActivity extends AppCompatActivity {
 
         if (error != null) {
             textResultTitle.setVisibility(View.GONE);
-            setStatus("분류하지 못했어요: " + error);
+            toast("분류 실패: " + error);
             return;
         }
         if (result == null) {
@@ -214,12 +209,20 @@ public class TrashClassifierActivity extends AppCompatActivity {
         textResultTitle.setVisibility(View.VISIBLE);
         List<TrashClassifier.Prediction> predictions = result.predictions;
         for (int index = 0; index < predictions.size(); index++) {
-            containerResults.addView(createResultRow(index + 1, predictions.get(index)));
+            TrashClassifier.Prediction prediction = predictions.get(index);
+            Log.d(TAG, String.format(
+                    Locale.KOREA,
+                    "Top%d %s %.2f%%",
+                    index + 1,
+                    prediction.label,
+                    prediction.score * 100f
+            ));
+            containerResults.addView(createResultRow(index + 1, prediction));
         }
 
-        setStatus(String.format(
+        Log.d(TAG, String.format(
                 Locale.KOREA,
-                "추론 %dms · 사용 인덱스 %d / 출력 차원 %d",
+                "추론 %dms (%d/%d)",
                 result.inferenceTimeMs,
                 result.usedCount,
                 result.outputCount
@@ -290,8 +293,8 @@ public class TrashClassifierActivity extends AppCompatActivity {
         return row;
     }
 
-    private void setStatus(String message) {
-        textClassifyStatus.setText(message);
+    private void toast(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     private void releasePreview() {

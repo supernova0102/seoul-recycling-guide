@@ -131,16 +131,6 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/textClassifyStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:lineSpacingExtra="3dp"
-                android:text="모델을 준비하는 중…"
-                android:textColor="#3D7952"
-                android:textSize="13sp" />
-
-            <TextView
                 android:id="@+id/textResultTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
