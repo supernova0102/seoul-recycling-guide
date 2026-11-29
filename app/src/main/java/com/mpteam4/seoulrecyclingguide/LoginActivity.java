@@ -72,7 +72,7 @@ public class LoginActivity extends Activity {
         RegionArea area = RegionSelection.selected(this);
         textAddress.setText(area == null
                 ? getString(R.string.region_select_prompt)
-                : "서울특별시 " + area.district + "\n" + area.selectionLabel());
+                : "서울특별시 " + area.district + "\n" + RegionSelection.displayLabel(area));
     }
 
     private void showAddressDialog() {
