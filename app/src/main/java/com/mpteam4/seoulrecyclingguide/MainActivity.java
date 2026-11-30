@@ -2,6 +2,8 @@ package com.mpteam4.seoulrecyclingguide;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.util.Log;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -23,6 +25,9 @@ import com.mpteam4.seoulrecyclingguide.model.RegionSchedule;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -37,11 +42,15 @@ public class MainActivity extends Activity {
 
 
     private LinearLayout containerTodayCategories;
+    private NotificationPreferences homeReminderPreferences;
+    private final SharedPreferences.OnSharedPreferenceChangeListener homeReminderListener =
+            (prefs, key) -> refreshHomeReminders();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        homeReminderPreferences = new NotificationPreferences(this);
 
         textHomeDistrict = findViewById(R.id.textHomeDistrict);
         textHomeArea = findViewById(R.id.textHomeArea);
@@ -123,6 +132,80 @@ public class MainActivity extends Activity {
         refreshDistrict();
         refreshDate();
         refreshToday();
+        refreshHomeReminders();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        homeReminderPreferences.addReminderListener(homeReminderListener);
+    }
+
+    @Override
+    protected void onStop() {
+        homeReminderPreferences.removeReminderListener(homeReminderListener);
+        super.onStop();
+    }
+
+    private static final class HomeReminder {
+        final long at;
+        final boolean weekly;
+        HomeReminder(long at, boolean weekly) {
+            this.at = at;
+            this.weekly = weekly;
+        }
+    }
+
+    private void refreshHomeReminders() {
+        TextView summary = findViewById(R.id.textHomeReminderSummary);
+        TextView details = findViewById(R.id.textHomeReminderDetails);
+        if (summary == null || details == null) return;
+        try {
+            long now = System.currentTimeMillis();
+            List<HomeReminder> upcoming = new ArrayList<>();
+            for (Long at : homeReminderPreferences.reminders().values()) {
+                if (at != null && at > now) upcoming.add(new HomeReminder(at, false));
+            }
+            WeeklyDisposalReminder.Setting weekly = homeReminderPreferences.weeklyReminder();
+            if (weekly != null && weekly.nextAt > now) {
+                upcoming.add(new HomeReminder(weekly.nextAt, true));
+            }
+            upcoming.sort(Comparator.comparingLong(item -> item.at));
+            SimpleDateFormat format = new SimpleDateFormat("yyyy년 M월 d일 (E) HH:mm", Locale.KOREAN);
+            format.setTimeZone(TimeZone.getTimeZone("Asia/Seoul"));
+            StringBuilder text = new StringBuilder();
+            if (!upcoming.isEmpty()) {
+                summary.setText("다가오는 배출 알림");
+                for (HomeReminder item : upcoming) {
+                    if (text.length() > 0) text.append("\n\n");
+                    text.append(item.weekly ? "매주 반복 알림" : "개인 알림")
+                            .append("\n").append(format.format(new Date(item.at)));
+                }
+            } else if (weekly != null) {
+                summary.setText("매주 반복 알림");
+            } else {
+                summary.setText(R.string.home_notifications_empty);
+            }
+            if (weekly != null && weekly.nextAt <= now) {
+                if (text.length() > 0) text.append("\n\n");
+                text.append("반복 알림: 다음 일정이 아직 예약되지 않았어요.");
+            }
+            if ((!upcoming.isEmpty() || weekly != null)
+                    && (!PersonalDisposalReminder.canSchedule(this) || !PersonalDisposalReminder.canNotify(this))) {
+                if (text.length() > 0) text.append("\n\n");
+                text.append("알림 권한을 확인해 주세요.");
+            }
+            if (text.length() > 0) {
+                text.append("\n\n알림 설정 및 변경 ›");
+                details.setText(text.toString());
+            } else {
+                details.setText(R.string.home_notifications_description);
+            }
+        } catch (RuntimeException error) {
+            Log.e("HomeReminders", "Could not read reminders", error);
+            summary.setText("알림을 불러올 수 없어요.");
+            details.setText(R.string.home_notifications_description);
+        }
     }
 
     /**

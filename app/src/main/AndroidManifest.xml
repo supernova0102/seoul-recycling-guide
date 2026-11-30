@@ -55,12 +55,12 @@
         </activity>
         <activity
             android:name=".RecycleCategoryActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="재활용 배출 안내" />
 
         <activity
             android:name=".TrashClassifierActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="AI 품목 분류" />
 
         <provider

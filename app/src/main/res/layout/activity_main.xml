@@ -226,6 +226,7 @@
                 android:padding="18dp">
 
                 <TextView
+                    android:id="@+id/textHomeReminderSummary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/home_notifications_empty"
@@ -234,6 +235,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/textHomeReminderDetails"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"

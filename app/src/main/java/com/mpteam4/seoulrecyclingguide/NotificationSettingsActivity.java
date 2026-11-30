@@ -379,8 +379,8 @@ public class NotificationSettingsActivity extends Activity {
         if (calendarDataError || calendarArea == null || selectedCategoryIds.isEmpty() || events.isEmpty()) {
             int message = calendarDataError ? R.string.notification_calendar_data_error
                     : calendarArea == null ? R.string.notification_calendar_select_region
-                    : selectedCategoryIds.isEmpty() ? R.string.notification_calendar_no_categories
-                    : R.string.notification_calendar_no_events;
+                      : selectedCategoryIds.isEmpty() ? R.string.notification_calendar_no_categories
+                        : R.string.notification_calendar_no_events;
             list.addView(calendarText(getString(message), 14, 0xff60776a));
             return;
         }
@@ -401,7 +401,7 @@ public class NotificationSettingsActivity extends Activity {
             card.addView(name);
             card.addView(calendarText(DisposalCalendar.timeWindow(entry), 19, 0xff17653e));
             card.addView(calendarText(getString(entry.commonSchedule
-                    ? R.string.notification_calendar_common_schedule : R.string.notification_calendar_regional_schedule),
+                            ? R.string.notification_calendar_common_schedule : R.string.notification_calendar_regional_schedule),
                     12, entry.commonSchedule ? 0xff94621e : 0xff60776a));
             card.addView(calendarText(getString(R.string.category_region_date, entry.sourceDate), 11, 0xff60776a));
         }
@@ -617,14 +617,7 @@ public class NotificationSettingsActivity extends Activity {
                     pendingWeeklyRule = null;
                     pendingReminderAt = date.getTimeInMillis();
 
-                    Intent intent = new Intent(
-                            NotificationSettingsActivity.this,
-                            NotificationConfirmationActivity.class
-                    );
-
-                    intent.putExtra("selected_date", date.getTimeInMillis());
-
-                    startActivity(intent);
+                    savePendingReminder(true);
 
                 },
                 initial.get(Calendar.HOUR_OF_DAY),
@@ -656,10 +649,20 @@ public class NotificationSettingsActivity extends Activity {
                             Uri.parse("package:" + getPackageName())), EXACT_ALARM_SETTINGS_REQUEST);
             return;
         }
-        boolean saved = pendingWeeklyRule == null ? PersonalDisposalReminder.save(this, pendingReminderAt)
+        boolean personal = pendingWeeklyRule == null;
+        long selectedDate = pendingReminderAt;
+        boolean saved = personal ? PersonalDisposalReminder.save(this, selectedDate)
                 : WeeklyDisposalReminder.save(this, pendingWeeklyRule);
         clearReminderDraft();
-        if (!saved) showReminderMessage(R.string.notification_reminder_save_failed);
+        if (!saved) {
+            showReminderMessage(R.string.notification_reminder_save_failed);
+            return;
+        }
+        if (personal) {
+            Intent intent = new Intent(this, NotificationConfirmationActivity.class);
+            intent.putExtra("selected_date", selectedDate);
+            startActivity(intent);
+        }
     }
 
     private void clearReminderDraft() {
@@ -670,7 +673,7 @@ public class NotificationSettingsActivity extends Activity {
     private void askForNotificationSettings() {
         Intent intent = Build.VERSION.SDK_INT >= 26
                 ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                        .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
+                .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())
                 : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
         askForReminderSettings(R.string.notification_reminder_allow_notifications, intent, NOTIFICATION_SETTINGS_REQUEST);
     }
@@ -766,3 +769,4 @@ public class NotificationSettingsActivity extends Activity {
     }
 
 }
+
