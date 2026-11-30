@@ -7,6 +7,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -285,55 +289,11 @@ public final class RegionSelection {
      * Do not interpret a missing target area as "the whole district".
      */
     private static String pickerLabel(RegionArea area) {
-        return displayLabel(area);
+        return area.selectionLabel();
     }
 
     public static String displayLabel(RegionArea area) {
-        String name = clean(area.areaName);
-        String target = clean(area.targetArea);
-        String district = clean(area.district);
-
-        if (!district.isEmpty()) {
-            if (name.equals(district + " 전체")) {
-                name = "전체";
-            }
-
-            if (target.equals(district + " 전체")) {
-                target = "전체";
-            }
-        }
-
-        if (name.isEmpty() && target.isEmpty()) {
-            return "전체";
-        }
-
-        if (name.isEmpty()) {
-            return target;
-        }
-
-        if (target.isEmpty() || name.equals(target)) {
-            return name;
-        }
-
-        return name + " · " + target;
-    }
-
-
-
-    private static String clean(String value) {
-        if (value == null) {
-            return "";
-        }
-
-        String text = value.trim();
-
-        if (text.isEmpty()
-                || "없음".equals(text)
-                || "null".equalsIgnoreCase(text)) {
-            return "";
-        }
-
-        return text;
+        return area.summaryLabel();
     }
 
     private static void showError(Activity activity) {
@@ -398,9 +358,16 @@ public final class RegionSelection {
 
             boolean isSelected = position == selectedIndex;
 
-            row.setText(
-                    (isSelected ? "✓  " : "") + getItem(position)
-            );
+            String label = (isSelected ? "✓  " : "") + getItem(position);
+            SpannableStringBuilder styled = new SpannableStringBuilder(label);
+            int separator = label.indexOf('\n');
+            if (separator >= 0) {
+                styled.setSpan(new StyleSpan(Typeface.BOLD), 0, separator,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                styled.setSpan(new RelativeSizeSpan(0.88f), separator + 1, label.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            row.setText(styled);
 
             row.setTextSize(16);
             row.setSingleLine(false);
@@ -421,10 +388,7 @@ public final class RegionSelection {
                     isSelected ? 0xFFFFFFFF : 0xFF183F2C
             );
 
-            row.setTypeface(
-                    null,
-                    isSelected ? Typeface.BOLD : Typeface.NORMAL
-            );
+            row.setTypeface(null, isSelected ? Typeface.BOLD : Typeface.NORMAL);
 
             GradientDrawable background =
                     new GradientDrawable();
